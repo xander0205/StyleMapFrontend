@@ -33,7 +33,9 @@ import { NotificationBell } from './features/notifications/notification-bell';
     </header>
     }
     <main id="contenido" [class.bare]="bare()"><router-outlet /></main>
-    @if (!bare()) { <footer>StyleMap · versión de desarrollo local</footer> }
+    @if (!bare()) {
+      <footer>StyleMap · <a routerLink="/privacidad">Tratamiento de datos</a> · <a routerLink="/terminos">Términos y condiciones</a></footer>
+    }
   `,
   styleUrl: './app.scss',
 })

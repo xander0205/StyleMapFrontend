@@ -19,3 +19,5 @@ button.main[disabled] { opacity: .6; cursor: progress; }
 .hint { font-weight: 400; font-size: .85rem; color: var(--sm-muted); }
 .terms { font-size: .85rem; color: var(--sm-muted); text-align: center; margin: 1rem 0 0; }
 a { color: var(--sm-accent-dark); font-weight: 700; }
+.consent { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; font-size: .88rem; line-height: 1.4; }
+.consent input { width: auto; margin-top: .2rem; flex: none; }

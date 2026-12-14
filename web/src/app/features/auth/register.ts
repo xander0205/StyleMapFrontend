@@ -31,6 +31,12 @@ import { AuthLayout } from '../../shared/auth-layout';
             </span>
             <span class="hint">Mínimo 10 caracteres.</span>
           </label>
+          <label class="consent">
+            <input type="checkbox" formControlName="acceptPrivacyPolicy" data-testid="privacy-consent" />
+            <span>Autorizo a StyleMap a tratar mis datos personales según la
+              <a routerLink="/privacidad" target="_blank">Política de tratamiento de datos</a> y acepto los
+              <a routerLink="/terminos" target="_blank">Términos y condiciones</a>.</span>
+          </label>
           @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
           <button type="submit" class="main" [disabled]="busy() || form.invalid">{{ busy() ? 'Creando…' : 'Crear cuenta' }}</button>
         </form>
@@ -53,6 +59,8 @@ export class Register {
     fullName: ['', [Validators.required, Validators.maxLength(150)]],
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(128)]],
+    // Habeas Data (Ley 1581 de 2012): autorización expresa; la casilla NO viene marcada.
+    acceptPrivacyPolicy: [false, Validators.requiredTrue],
   });
 
   async submit(): Promise<void> {
@@ -60,8 +68,8 @@ export class Register {
     this.busy.set(true);
     this.error.set(null);
     try {
-      const { email, password, fullName } = this.form.getRawValue();
-      const res = (await this.session.register(email, password, fullName)) as { message?: string };
+      const { email, password, fullName, acceptPrivacyPolicy } = this.form.getRawValue();
+      const res = (await this.session.register(email, password, fullName, acceptPrivacyPolicy)) as { message?: string };
       // Se ingresa de una vez y se vuelve a lo que la persona estaba haciendo (reservar, tomar turno…).
       // Si el correo ya existía con otra clave, el ingreso falla y solo se muestra el mensaje genérico.
       try {
