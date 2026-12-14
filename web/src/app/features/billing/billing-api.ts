@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { BillingOverview, Payment, PayWith, Plan, PseBank, SubscriptionLine } from '../../core/api/api.models';
+import { BillingOverview, Payment, PaymentsInfo, PayWith, Plan, PseBank, SubscriptionLine } from '../../core/api/api.models';
 
 export interface ChangeResult { overview: BillingOverview; payment: Payment | null }
 
@@ -36,6 +36,16 @@ export class BillingApi {
     return this.http.get<Payment>(`/api/v1/payments/${enc(id)}`);
   }
 
+  /** Respaldo del webhook: el backend consulta a la pasarela el estado del pago al volver del banco. */
+  check(id: string): Observable<Payment> {
+    return this.http.post<Payment>(`/api/v1/payments/${enc(id)}/check`, null);
+  }
+
+  /** Pasarela configurada (simulada o Wompi), términos a aceptar y si exige celular. */
+  paymentsInfo(): Observable<PaymentsInfo> {
+    return this.http.get<PaymentsInfo>('/api/v1/public/payments/info');
+  }
+
   simulatedBank(id: string, approve: boolean): Observable<Payment> {
     return this.http.post<Payment>(`/api/v1/payments/${enc(id)}/simulated-bank`, { approve });
   }
@@ -62,9 +72,16 @@ export class BillingApi {
   }
 }
 
+/** Clave de sessionStorage con la ruta interna a la que vuelve la persona tras pagar en un banco externo. */
+export const PAY_RETURN_KEY = 'sm_pay_volver';
+
+/** Salida a la página externa del banco (separada para poder probarla). */
+export const bankRedirect = { open: (url: string): void => window.location.assign(url) };
+
 /**
  * Lleva al pagador a su banco (PSE). Con la pasarela simulada la URL es una página de esta misma web;
- * con un proveedor real es la página externa del banco. volver: a dónde regresa al terminar.
+ * con un proveedor real (Wompi) es la página externa del banco, que al terminar vuelve a /pagos/resultado/:id.
+ * volver: a dónde regresa al terminar.
  */
 export function goToBank(navigate: (url: string) => unknown, payment: Payment, volver: string): void {
   const url = payment.redirectUrl;
@@ -72,6 +89,11 @@ export function goToBank(navigate: (url: string) => unknown, payment: Payment, v
   if (url.startsWith('/')) {
     navigate(`${url}?volver=${encodeURIComponent(volver)}`);
   } else {
-    window.location.assign(url);
+    try {
+      sessionStorage.setItem(PAY_RETURN_KEY, volver);
+    } catch {
+      /* sin almacenamiento: la página de resultado ofrece volver al inicio */
+    }
+    bankRedirect.open(url);
   }
 }

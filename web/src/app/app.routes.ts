@@ -85,6 +85,25 @@ export const routes: Routes = [
     title: 'Banco (simulación) · StyleMap',
   },
   {
+    // Sin guard: Wompi devuelve aquí al pagador (?id=<transacción>); si no hay sesión (p. ej. pagó desde la app) se
+    // muestra cómo volver. El estado real lo confirma el backend (webhook o consulta a la pasarela).
+    path: 'pagos/resultado/:paymentId',
+    loadComponent: () => import('./features/billing/payment-result').then((m) => m.PaymentResult),
+    title: 'Resultado del pago · StyleMap',
+  },
+  {
+    path: 'privacidad',
+    loadComponent: () => import('./features/legal/legal-page').then((m) => m.LegalPage),
+    data: { doc: 'privacidad' },
+    title: 'Tratamiento de datos personales · StyleMap',
+  },
+  {
+    path: 'terminos',
+    loadComponent: () => import('./features/legal/legal-page').then((m) => m.LegalPage),
+    data: { doc: 'terminos' },
+    title: 'Términos y condiciones · StyleMap',
+  },
+  {
     path: 'cliente',
     canActivate: [authGuard],
     loadComponent: () => import('./features/client/client-area').then((m) => m.ClientArea),

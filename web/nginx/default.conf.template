@@ -1,3 +1,9 @@
+# Detras de Caddy (HTTPS) el esquema real llega en X-Forwarded-Proto; si no viene, se usa el de esta conexion.
+map $http_x_forwarded_proto $sm_forwarded_proto {
+    default $http_x_forwarded_proto;
+    ''      $scheme;
+}
+
 server {
     listen 8080;
     server_name _;
@@ -21,7 +27,7 @@ server {
         proxy_pass ${API_UPSTREAM};
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Proto $sm_forwarded_proto;
     }
 
     location = /healthz { access_log off; return 200 "ok\n"; }

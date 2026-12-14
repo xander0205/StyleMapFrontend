@@ -946,7 +946,14 @@ export interface PseBank {
 export interface PayWith {
   method: 'PSE' | 'CARD';
   simulate?: string | null;
-  pse?: { bankCode: string; personType: 'NATURAL' | 'JURIDICA'; documentType: string; documentNumber: string };
+  pse?: { bankCode: string; personType: 'NATURAL' | 'JURIDICA'; documentType: string; documentNumber: string;
+    phone?: string | null; acceptProviderTerms?: boolean };
+}
+
+/** Pasarela de pagos configurada en el backend (GET /api/v1/public/payments/info). */
+export interface PaymentsInfo {
+  provider: string; sandbox: boolean; simulatedBank: boolean; termsRequired: boolean;
+  termsUrl: string | null; personalDataUrl: string | null; phoneRequired: boolean;
 }
 
 export const PAYMENT_STATUS_LABEL: Record<string, string> = {
