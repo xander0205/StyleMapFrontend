@@ -31,5 +31,16 @@ npm run doctor              # expo-doctor (requiere red)
 ```
 Para que el teléfono llegue a la API pon `API_BIND=0.0.0.0` en `C:\StyleMap\.env` y ejecuta `.\up.ps1 -NoBuild` (vuelve a `127.0.0.1` al terminar). Paso a paso completo: `docs/guia-de-pruebas-local.md`.
 
+
+### App Android de pruebas (preproductivo, Fase 11)
+- `mobile/eas.json`: perfiles `development`, `preview` (APK de distribución interna apuntando a
+  `https://stylemap.inserticsas.com`) y `production`.
+- APK: `npm run build:apk` (`eas build --profile preview --platform android`). Actualización sin reinstalar (también
+  visible en Expo Go): `npx eas-cli@latest update --channel preview --environment preview --message "..."`.
+- Push con `expo-notifications`: se pide permiso al iniciar sesión, el token se registra en el backend y se borra al
+  cerrar sesión. En Expo Go (Android) no hay push remoto y la app lo omite en silencio; se prueba con la APK.
+- Guía completa (cuentas de Expo y Firebase, servidor, Wompi, Brevo): `StyleMapBackend/docs/despliegue-preproductivo.md`
+  (<https://github.com/xander0205/StyleMapBackend/blob/main/docs/despliegue-preproductivo.md>).
+
 ## Documentación
 `docs/product`, `docs/architecture` (incluye ADR-0009 web/móvil).
