@@ -1,0 +1,35 @@
+:host { display: flex; flex-direction: column; min-height: 100vh; }
+.skip { position: absolute; left: -9999px; &:focus { left: 1rem; top: 1rem; background: var(--sm-paper); padding: .5rem; z-index: 10; } }
+/* Barra flotante tipo píldora de vidrio, como en la referencia. */
+.topbar {
+  display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; padding: .55rem .6rem .55rem 1.1rem;
+  margin: 1rem auto 0; width: calc(100% - 2rem); max-width: 76rem; box-sizing: border-box;
+  background: rgb(255 255 255 / .78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgb(255 255 255 / .9); border-radius: 999px; box-shadow: 0 10px 34px -20px rgb(16 32 42 / .45);
+  position: sticky; top: .75rem; z-index: 5; color: var(--sm-ink);
+}
+.brand { display: inline-flex; align-items: center; gap: .55rem; color: var(--sm-ink); text-decoration: none;
+  font-weight: 800; font-size: 1.3rem; letter-spacing: -.03em; }
+.brand:hover { color: var(--sm-ink); }
+.logo { width: 2rem; height: 2rem; flex: none; }
+nav { display: flex; flex-wrap: wrap; gap: .2rem; }
+nav a { color: var(--sm-muted); text-decoration: none; padding: .5rem 1rem; border-radius: 999px; font-weight: 600; font-size: .95rem; }
+nav a:hover, nav a:focus-visible { background: var(--sm-surface-soft); color: var(--sm-ink); }
+nav a.active { background: var(--sm-ink); color: #fff; }
+.account { display: flex; gap: .6rem; align-items: center; color: var(--sm-ink); margin-left: auto; font-weight: 600; font-size: .95rem; }
+.account a { color: var(--sm-ink); text-decoration: none; padding: .5rem 1rem; border-radius: 999px; }
+.account a.cta { background: var(--sm-ink); color: #fff; }
+.account a.cta:hover { background: var(--sm-primary-dark); }
+.avatar { width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--sm-accent-soft); color: var(--sm-accent-dark);
+  display: grid; place-items: center; font-weight: 700; font-size: .85rem; }
+.name { max-width: 12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account button { background: var(--sm-paper); color: var(--sm-ink); border: 1px solid var(--sm-line); padding: .45rem 1rem; font-weight: 600; box-shadow: none; }
+.account button:hover:not(:disabled) { background: var(--sm-surface-soft); }
+main { flex: 1; padding: 2.25rem 2rem 3rem; max-width: 76rem; width: 100%; margin: 0 auto; box-sizing: border-box; }
+footer { padding: 1.25rem 2rem; font-size: .85rem; color: var(--sm-muted); max-width: 76rem; width: 100%; margin: 0 auto; box-sizing: border-box; }
+@media (max-width: 640px) {
+  .topbar { border-radius: 1.5rem; padding: .6rem .8rem; }
+  .name { display: none; }
+  main { padding: 1.5rem 1rem 2.5rem; }
+}
+main.bare { padding: 0; max-width: none; }

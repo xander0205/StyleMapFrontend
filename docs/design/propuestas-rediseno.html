@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<title>StyleMap · Propuestas de rediseño</title>
+<!-- Solo para la vista previa: en la app las fuentes se alojan en el propio sitio / dentro de la app. -->
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,700&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+  /*
+   * Guía: la referencia que envió Alexander (planner aireado: fondo lavanda con nubes difusas, títulos grandes con
+   * itálica, tarjetas muy redondeadas, chips de estado con punto de color, barra flotante oscura en píldora con botón +,
+   * día activo en negro). Cada propuesta = un juego de tokens y UNA sola familia tipográfica. Abrir con #a, #b o #c.
+   */
+  .t-a { --font: 'Newsreader', Georgia, serif; --ui-size: 15px; --title-w: 500; --title-track: -0.02em;
+    --sky1: #e9e3fb; --sky2: #f6f2ff; --sky3: #d9d2f5; --ink: #17142a; --muted: #625d7a; --line: #e7e2f4; --glass: rgba(255,255,255,.72);
+    --accent: #6b4fd8; --accent-soft: #ece6ff; --accent-2: #b9a7f5; --dock: #17142a; --ok: #2d7a5a; --ok-soft: #e0f2e9; --warn: #c2412d; --star: #c4891c; }
+  .t-b { --font: 'Plus Jakarta Sans', sans-serif; --ui-size: 14px; --title-w: 800; --title-track: -0.035em;
+    --sky1: #f8e6ee; --sky2: #fff6f8; --sky3: #ecd9ea; --ink: #241322; --muted: #6e5a6b; --line: #f0e1ea; --glass: rgba(255,255,255,.74);
+    --accent: #b2386f; --accent-soft: #fbe3ee; --accent-2: #e6a6c3; --dock: #241322; --ok: #1f7a5e; --ok-soft: #dcf2e9; --warn: #c2412d; --star: #c4891c; }
+  .t-c { --font: 'Figtree', sans-serif; --ui-size: 14.5px; --title-w: 700; --title-track: -0.03em;
+    --sky1: #e4ecf6; --sky2: #f4f8fb; --sky3: #dbe6ee; --ink: #10202a; --muted: #566771; --line: #dfe8ee; --glass: rgba(255,255,255,.74);
+    --accent: #1f6f78; --accent-soft: #dcf0f1; --accent-2: #9fd3cf; --dock: #10202a; --ok: #2c7a4f; --ok-soft: #e0f1e6; --warn: #c2412d; --star: #c4891c; }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); font-size: var(--ui-size); color: var(--ink); background: #cfc9dc; }
+  .sky { position: relative; overflow: hidden;
+    background:
+      radial-gradient(60% 40% at 15% 20%, rgba(255,255,255,.95), transparent 70%),
+      radial-gradient(50% 35% at 80% 10%, rgba(255,255,255,.8), transparent 70%),
+      radial-gradient(70% 50% at 70% 90%, rgba(255,255,255,.75), transparent 70%),
+      radial-gradient(40% 30% at 35% 70%, var(--sky3), transparent 70%),
+      linear-gradient(160deg, var(--sky1), var(--sky2) 55%, var(--sky3)); }
+  .title-band { padding: 26px 36px 0; }
+  .title-band h2 { margin: 0; font-size: 26px; font-weight: var(--title-w); letter-spacing: var(--title-track); }
+  .title-band p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+  .stage { display: flex; gap: 32px; padding: 26px 36px 30px; align-items: flex-start; }
+  h1, h2, h3 { font-weight: var(--title-w); letter-spacing: var(--title-track); margin: 0; }
+  em { font-style: italic; }
+
+  /* WEB */
+  .web { width: 1060px; border-radius: 22px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(40,20,80,.45); }
+  .web .inner { padding: 18px 26px 28px; }
+  .topbar { display: flex; align-items: center; gap: 22px; padding: 10px 12px 10px 18px; background: var(--glass); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.8); border-radius: 999px; box-shadow: 0 8px 30px -18px rgba(40,20,80,.4); }
+  .brand { display: flex; align-items: center; gap: 9px; font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
+  .t-a .brand { font-weight: 600; font-size: 23px; }
+  .brand svg { width: 32px; height: 32px; }
+  .nav { display: flex; gap: 2px; }
+  .nav a { color: var(--muted); padding: 8px 14px; border-radius: 999px; font-weight: 600; }
+  .nav a.on { background: var(--ink); color: #fff; }
+  .right { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  .icon { width: 38px; height: 38px; border-radius: 50%; background: #fff; display: grid; place-items: center; border: 1px solid var(--line); position: relative; }
+  .icon b { position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; border-radius: 50%; background: var(--warn); border: 2px solid #fff; }
+  .av { width: 38px; height: 38px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; }
+  .hero { padding: 30px 6px 4px; }
+  .kicker { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .t-a .kicker { letter-spacing: .16em; font-weight: 600; }
+  .hero h1 { font-size: 52px; line-height: 1.02; margin-top: 10px; }
+  .t-a .hero h1 { font-size: 58px; }
+  .hero h1 em { color: var(--accent); }
+  .hero p { color: var(--muted); margin: 12px 0 0; font-size: 16px; }
+  .search { margin-top: 20px; display: flex; gap: 6px; background: #fff; padding: 7px; border-radius: 999px; box-shadow: 0 14px 40px -22px rgba(40,20,80,.5); }
+  .f { flex: 1; padding: 5px 18px; border-right: 1px solid var(--line); }
+  .f:last-of-type { border-right: 0; }
+  .f small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .f b { font-weight: 600; font-size: 15px; }
+  .btn { border: 0; border-radius: 999px; padding: 12px 22px; font: 700 15px var(--font); background: var(--ink); color: #fff; }
+  .btn.accent { background: var(--accent); }
+  .btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .chips { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .chip { padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.75); border: 1px solid rgba(255,255,255,.9); font-weight: 600; font-size: 13px; }
+  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 20px; }
+  .card { background: #fff; border-radius: 26px; padding: 10px; box-shadow: 0 16px 40px -28px rgba(40,20,80,.5); }
+  .cover { height: 116px; border-radius: 18px; position: relative; overflow: hidden; }
+  .cover::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 60% at 30% 30%, rgba(255,255,255,.55), transparent 70%); }
+  .fav { position: absolute; right: 10px; top: 10px; z-index: 1; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.9); display: grid; place-items: center; color: var(--accent); font-size: 14px; }
+  .cb { padding: 12px 8px 6px; }
+  .cb h3 { font-size: 19px; }
+  .t-a .cb h3 { font-size: 22px; }
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); margin: 6px 12px 0 0; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 14px; }
+  .stars { font-weight: 700; } .stars i { color: var(--star); font-style: normal; } .stars span { color: var(--muted); font-weight: 500; }
+  .acts { display: flex; gap: 6px; margin-top: 12px; } .acts .btn { flex: 1; padding: 9px; font-size: 13px; }
+
+  /* MOVIL */
+  .phone { width: 360px; height: 760px; border-radius: 48px; border: 10px solid #0d0b14; overflow: hidden; position: relative; box-shadow: 0 40px 80px -40px rgba(40,20,80,.55); }
+  .notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 110px; height: 30px; background: #0d0b14; border-radius: 20px; z-index: 3; }
+  .ph { padding: 54px 18px 0; position: relative; }
+  .ph-top { display: flex; align-items: center; justify-content: space-between; }
+  .ph-top .logo svg { width: 30px; height: 30px; }
+  .toggle { display: flex; background: rgba(255,255,255,.7); border-radius: 999px; padding: 3px; font-size: 12px; font-weight: 700; }
+  .toggle span { padding: 6px 12px; border-radius: 999px; color: var(--muted); } .toggle .on { background: var(--ink); color: #fff; }
+  .ph h2 { font-size: 30px; margin-top: 14px; line-height: 1.05; }
+  .t-a .ph h2 { font-size: 34px; }
+  .ph h2 em { color: var(--accent); }
+  .ph .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .days { display: flex; gap: 6px; margin-top: 16px; }
+  .day { flex: 1; text-align: center; padding: 8px 0 10px; border-radius: 999px; }
+  .day small { display: block; font-size: 10px; font-weight: 700; color: var(--muted); }
+  .day b { font-size: 18px; font-weight: 700; }
+  .day.on { background: var(--ink); color: #fff; } .day.on small { color: rgba(255,255,255,.7); }
+  .day .pip { display: block; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); margin: 3px auto 0; }
+  .day.on .pip { background: #fff; }
+  .now { margin: 16px 0 0; padding: 14px 16px; border-radius: 24px; color: var(--ink);
+    background: linear-gradient(135deg, var(--accent-soft), #fff); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 16px 30px -20px rgba(40,20,80,.5); }
+  .now .lbl { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; }
+  .now h3 { font-size: 20px; margin-top: 6px; } .t-a .now h3 { font-size: 23px; }
+  .now .m { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .now .bar { height: 4px; border-radius: 4px; background: rgba(0,0,0,.08); margin-top: 10px; } .now .bar i { display: block; width: 35%; height: 100%; border-radius: 4px; background: var(--ink); }
+  .list { margin-top: 12px; background: rgba(255,255,255,.82); border-radius: 24px; padding: 4px 14px; }
+  .item { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: flex-start; }
+  .item:last-child { border-bottom: 0; }
+  .item time { font-size: 13px; font-weight: 700; width: 40px; } .item time small { display: block; color: var(--muted); font-weight: 500; font-size: 11px; }
+  .item b { font-size: 14px; font-weight: 600; display: block; }
+  .t-a .item b { font-size: 16px; }
+  .item .st { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+  .warnline { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; color: var(--warn); margin: 12px 4px 0; }
+  .warnline::after { content: ""; flex: 1; height: 1px; background: var(--warn); opacity: .5; }
+  .dock { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; z-index: 2; }
+  .dock .pillnav { display: flex; gap: 4px; padding: 6px; background: var(--dock); border-radius: 999px; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5); }
+  .dock .pillnav span { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: rgba(255,255,255,.6); font-size: 16px; }
+  .dock .pillnav .on { background: rgba(255,255,255,.14); color: #fff; }
+  .dock .plus { width: 52px; height: 52px; border-radius: 50%; background: var(--dock); color: #fff; display: grid; place-items: center; font-size: 26px; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5); }
+
+  .legend { margin: 0 36px 34px; background: rgba(255,255,255,.85); border-radius: 22px; padding: 18px 24px; display: flex; gap: 36px; align-items: center; }
+  .legend h5 { margin: 0 0 8px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .logo-big { display: flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 700; letter-spacing: -.03em; }
+  .logo-big svg { width: 58px; height: 58px; }
+  .sw { display: flex; gap: 10px; } .sw div { width: 86px; font-size: 11px; color: var(--muted); } .sw i { display: block; height: 38px; border-radius: 12px; margin-bottom: 5px; border: 1px solid rgba(0,0,0,.06); } .sw b { color: var(--ink); }
+  .type { font-size: 28px; font-weight: 700; letter-spacing: -.02em; } .type em { color: var(--accent); }
+  .type small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="sky">
+<div class="title-band"><h2 id="pname"></h2><p id="pdesc"></p></div>
+<div class="stage">
+  <section class="web sky">
+    <div class="inner">
+      <header class="topbar">
+        <div class="brand"><span class="logo-slot"></span>StyleMap</div>
+        <nav class="nav"><a class="on">Explorar</a><a>Mis turnos</a><a>Profesional</a></nav>
+        <div class="right"><span class="icon">🔔<b></b></span><div class="av">TC</div></div>
+      </header>
+      <div class="hero">
+        <div class="kicker">Barberías · Salones · Spas · A domicilio</div>
+        <h1>Tu look. Tu hora.<br><em>Cerca de ti.</em></h1>
+        <p>Reserva con hora o llega sin cita con la fila de hoy, en Bogotá.</p>
+      </div>
+      <div class="search">
+        <div class="f"><small>Servicio</small><b>Corte y barba</b></div>
+        <div class="f"><small>Dónde</small><b>Chapinero</b></div>
+        <div class="f"><small>Cuándo</small><b>Hoy, después de las 5</b></div>
+        <button class="btn accent">Buscar</button>
+      </div>
+      <div class="chips"><span class="chip on">Sedes</span><span class="chip">Profesionales</span><span class="chip">★ 4.5+</span><span class="chip">A domicilio</span><span class="chip">Fila abierta ahora</span></div>
+      <div class="grid">
+        <article class="card"><div class="cover" style="background:linear-gradient(135deg,var(--accent),var(--accent-2))"><span class="fav">♥</span></div>
+          <div class="cb"><h3>Barbería A · Centro</h3>
+          <span class="status"><i class="dot" style="background:var(--ok)"></i>Fila abierta · 3</span><span class="status"><i class="dot" style="background:var(--accent)"></i>1,2 km</span>
+          <div class="row"><span class="stars"><i>★</i> 5.0 <span>(128)</span></span><span>desde <b>$15.000</b></span></div>
+          <div class="acts"><button class="btn">Reservar</button><button class="btn ghost">Sin cita</button></div></div></article>
+        <article class="card"><div class="cover" style="background:linear-gradient(135deg,var(--accent-2),var(--accent-soft))"><span class="fav">♡</span></div>
+          <div class="cb"><h3>Sofía Estilista</h3>
+          <span class="status"><i class="dot" style="background:var(--star)"></i>Destacada</span><span class="status"><i class="dot" style="background:var(--accent)"></i>A domicilio</span>
+          <div class="row"><span class="stars"><i>★</i> 4.9 <span>(64)</span></span><span>desde <b>$45.000</b></span></div>
+          <div class="acts"><button class="btn">Reservar</button><button class="btn ghost">Perfil</button></div></div></article>
+        <article class="card"><div class="cover" style="background:linear-gradient(135deg,var(--ink),var(--accent))"><span class="fav">♡</span></div>
+          <div class="cb"><h3>Estética C · Usaquén</h3>
+          <span class="status"><i class="dot" style="background:var(--warn)"></i>Anticipo 20 %</span><span class="status"><i class="dot" style="background:var(--accent)"></i>6,8 km</span>
+          <div class="row"><span class="stars"><i>★</i> 4.7 <span>(41)</span></span><span>desde <b>$35.000</b></span></div>
+          <div class="acts"><button class="btn">Reservar</button><button class="btn ghost">Ver sede</button></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="phone sky">
+    <div class="notch"></div>
+    <div class="ph">
+      <div class="ph-top"><span class="logo logo-slot"></span><div class="toggle"><span class="on">Citas</span><span>Fila</span></div></div>
+      <h2>Mis turnos,<br><em>martes 15</em></h2>
+      <div class="sub">2 citas · 1 cruce de horario</div>
+      <div class="days">
+        <div class="day"><small>L</small><b>14</b><i class="pip"></i></div>
+        <div class="day on"><small>M</small><b>15</b><i class="pip"></i></div>
+        <div class="day"><small>M</small><b>16</b></div>
+        <div class="day"><small>J</small><b>17</b><i class="pip"></i></div>
+        <div class="day"><small>V</small><b>18</b></div>
+        <div class="day"><small>S</small><b>19</b></div>
+      </div>
+      <div class="now"><div class="lbl">● Próxima · en 40 min</div><h3>Peinado de evento</h3><div class="m">16:30–18:00 · Sofía Estilista · a domicilio</div><div class="bar"><i></i></div></div>
+      <div class="warnline">⚠ Se cruza con otra cita</div>
+      <div class="list">
+        <div class="item"><time>16:15<small>16:45</small></time><div><b>Diseño de cejas</b><div class="st"><i class="dot" style="background:var(--warn)"></i>Estética C · cruce</div></div></div>
+        <div class="item"><time>19:00<small>19:40</small></time><div><b>Corte y barba</b><div class="st"><i class="dot" style="background:var(--ok)"></i>Barbería A · confirmada</div></div></div>
+      </div>
+    </div>
+    <div class="dock"><div class="pillnav"><span class="on">⌂</span><span>⌕</span><span>◷</span><span>☺</span></div><div class="plus">+</div></div>
+  </section>
+</div>
+<div class="legend">
+  <div><h5>Logo</h5><div class="logo-big"><span class="logo-slot"></span>StyleMap</div></div>
+  <div><h5>Paleta</h5><div class="sw" id="sw"></div></div>
+  <div><h5>Tipografía única</h5><div class="type" id="type"></div></div>
+</div>
+</div>
+
+<template id="logo-a">
+  <!-- Pin con monograma S de un solo trazo. -->
+  <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C20 4 11 13 11 25c0 15 21 35 21 35s21-20 21-35C53 13 44 4 32 4Z" fill="var(--ink)"/>
+    <path d="M39 18.5c-1.6-2.2-4.2-3.5-7.2-3.5-4.2 0-7.3 2.4-7.3 5.7 0 7.4 15 4.2 15 11.6 0 3.5-3.4 6.2-7.9 6.2-3.4 0-6.4-1.5-8.1-4" fill="none" stroke="var(--accent-2)" stroke-width="3.4" stroke-linecap="round"/></svg>
+</template>
+<template id="logo-b">
+  <!-- Pin con destello de brillo. -->
+  <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3c-12.7 0-23 10-23 22.6C9 41 32 61 32 61s23-20 23-35.4C55 13 44.7 3 32 3Z" fill="var(--accent)"/>
+    <path d="M32 12c1.3 7.2 4.2 10.3 11.5 11.8-7.3 1.5-10.2 4.6-11.5 11.8-1.3-7.2-4.2-10.3-11.5-11.8C27.8 22.3 30.7 19.2 32 12Z" fill="#fff"/>
+    <circle cx="44" cy="12" r="3" fill="#fff" opacity=".9"/></svg>
+</template>
+<template id="logo-c">
+  <!-- Pin cuyo interior son unas tijeras abiertas. -->
+  <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3C20.4 3 11 12.2 11 24c0 15.5 21 37 21 37s21-21.5 21-37C53 12.2 43.6 3 32 3Z" fill="var(--ink)"/>
+    <g fill="none" stroke="var(--accent-2)" stroke-width="2.8" stroke-linecap="round"><circle cx="25" cy="31" r="4.6"/><circle cx="39" cy="31" r="4.6"/>
+    <path d="M28.5 27.8 40 13M35.5 27.8 24 13"/></g><circle cx="32" cy="22.3" r="1.6" fill="var(--accent-2)"/></svg>
+</template>
+
+<script>
+  const P = {
+    a: { cls: 't-a', name: 'A · Lavanda editorial — la más fiel a tu referencia',
+      desc: 'Cielo lavanda con nubes, violeta profundo y tinta casi negra. Una sola tipografía serif (Newsreader) también para textos y botones; las itálicas dan el toque elegante.',
+      type: 'Newsreader <em>itálica</em>', sw: [['#17142A','Tinta'],['#6B4FD8','Violeta'],['#B9A7F5','Lila'],['#ECE6FF','Lavanda'],['#2D7A5A','Disponible']] },
+    b: { cls: 't-b', name: 'B · Rosa niebla — belleza y spa',
+      desc: 'Rosa empolvado con nubes, malva y ciruela oscuro. Más femenino y cálido. Una sola tipografía sans (Plus Jakarta Sans), con itálica para los acentos.',
+      type: 'Plus Jakarta Sans <em>itálica</em>', sw: [['#241322','Ciruela'],['#B2386F','Malva'],['#E6A6C3','Rosa'],['#FBE3EE','Niebla'],['#1F7A5E','Disponible']] },
+    c: { cls: 't-c', name: 'C · Bruma azul — unisex, barbería y salón',
+      desc: 'Cielo azul grisáceo con nubes, verde azulado y tinta azul noche. Neutro para hombres y mujeres. Una sola tipografía sans (Figtree), con itálica para los acentos.',
+      type: 'Figtree <em>itálica</em>', sw: [['#10202A','Noche'],['#1F6F78','Petróleo'],['#9FD3CF','Agua'],['#DCF0F1','Bruma'],['#2C7A4F','Disponible']] },
+  };
+  const key = (location.hash || '#a').slice(1); const p = P[key] || P.a;
+  document.body.className = p.cls;
+  document.getElementById('pname').textContent = p.name; document.getElementById('pdesc').textContent = p.desc;
+  document.getElementById('type').innerHTML = p.type + '<small>Títulos, textos, botones y precios · 0123456789 · $85.000</small>';
+  document.getElementById('sw').innerHTML = p.sw.map(([c, n]) => `<div><i style="background:${c}"></i><b>${n}</b><br>${c}</div>`).join('');
+  const logo = document.getElementById('logo-' + key).innerHTML;
+  document.querySelectorAll('.logo-slot').forEach((el) => (el.innerHTML = logo));
+</script>
+</body>
+</html>

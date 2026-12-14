@@ -1,0 +1,182 @@
+/*
+ * StyleMap · tema "Bruma azul" con el logo del destello (elegido por Alexander el 2026-12-12).
+ * Una sola tipografía (Figtree) para títulos, textos y botones; la itálica marca los acentos.
+ * Fondo de cielo con nubes suaves, tarjetas muy redondeadas, acciones en tinta azul noche y acento petróleo.
+ * Los estilos de cada componente (sin capa) siempre ganan sobre @layer base. Fuentes alojadas en el sitio (CSP 'self').
+ * Contraste: blanco sobre tinta 16:1, blanco sobre petróleo 5,9:1, texto secundario sobre blanco 5,9:1.
+ */
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/figtree/wght-italic.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-display: "Figtree Variable", system-ui, sans-serif;
+  --color-ink: #10202a;
+  --color-ink-2: #566771;
+  --color-sky: #eef3f8;
+  --color-paper: #ffffff;
+  --color-mist: #dfe8ee;
+  --color-petrol: #1f6f78;
+  --color-petrol-dark: #175961;
+  --color-water: #9fd3cf;
+  --color-haze: #dcf0f1;
+  --color-ok: #2c7a4f;
+  --color-ok-soft: #e0f1e6;
+  --color-alert: #b8392a;
+  --color-star: #c4891c;
+  --radius-card: 1.6rem;
+}
+
+/* Variables que usan los estilos de los componentes. */
+:root {
+  --sm-ink: var(--color-ink);
+  --sm-muted: var(--color-ink-2);
+  --sm-faint: #8b99a2;
+  --sm-bg: var(--color-sky);
+  --sm-paper: var(--color-paper);
+  --sm-surface-soft: #f1f6f9;
+  --sm-line: var(--color-mist);
+  --sm-line-strong: #c6d3db;
+  --sm-primary: var(--color-ink);
+  --sm-primary-dark: #000d14;
+  --sm-on-primary: #ffffff;
+  --sm-accent: var(--color-petrol);
+  --sm-accent-dark: var(--color-petrol-dark);
+  --sm-accent-soft: var(--color-haze);
+  --sm-success: var(--color-ok);
+  --sm-sage-soft: var(--color-ok-soft);
+  --sm-sage-line: #b8dcc5;
+  --sm-warn: #8a5f10;
+  --sm-gold: var(--color-star);
+  --sm-gold-soft: #fbf1dc;
+  --sm-danger: var(--color-alert);
+  --sm-danger-soft: #fbe6e2;
+  --sm-focus: var(--color-petrol);
+  --sm-radius: .9rem;
+  --sm-shadow: 0 1px 2px rgb(16 32 42 / .05), 0 16px 40px -28px rgb(16 32 42 / .45);
+  --sm-sky:
+    radial-gradient(60% 40% at 12% 8%, rgb(255 255 255 / .95), transparent 70%),
+    radial-gradient(45% 30% at 85% 4%, rgb(255 255 255 / .8), transparent 70%),
+    radial-gradient(70% 50% at 75% 95%, rgb(255 255 255 / .7), transparent 70%),
+    radial-gradient(45% 35% at 30% 65%, #dbe6ee, transparent 70%),
+    linear-gradient(160deg, #e4ecf6, #f4f8fb 55%, #dbe6ee);
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--sm-sky);
+    background-attachment: fixed;
+    color: var(--sm-ink);
+    line-height: 1.5;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; color: var(--sm-ink); }
+  h1 em, h2 em, h3 em { font-style: italic; color: var(--sm-accent); }
+  h1 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.6rem); margin: 0 0 1rem; }
+  h2 { font-size: 1.5rem; margin: 1.6rem 0 .75rem; }
+  h3 { font-size: 1.2rem; margin: 1.2rem 0 .5rem; }
+  h4 { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--sm-muted); margin: 1rem 0 .5rem; }
+  p { margin: 0 0 .75rem; }
+  ul, ol { padding-left: 1.25rem; margin: 0 0 .75rem; }
+  ul { list-style: disc; } ol { list-style: decimal; }
+  a { color: var(--sm-accent); text-underline-offset: 3px; }
+  a:hover { color: var(--sm-accent-dark); }
+  strong, b { font-weight: 700; }
+  small { font-size: .85em; }
+  hr { border: 0; border-top: 1px solid var(--sm-line); margin: 1.5rem 0; }
+
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button {
+    font-weight: 700; padding: .6rem 1.1rem; border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--sm-primary); color: var(--sm-on-primary);
+    transition: background-color .15s, box-shadow .15s, transform .05s;
+  }
+  button:hover:not(:disabled) { background: var(--sm-primary-dark); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  input:not([type='checkbox']):not([type='radio']), select, textarea {
+    padding: .6rem .8rem; border: 1px solid var(--sm-line-strong); border-radius: var(--sm-radius);
+    background: var(--sm-paper);
+  }
+  input[type='checkbox'], input[type='radio'] { accent-color: var(--sm-primary); width: 1.05rem; height: 1.05rem; }
+  label { font-weight: 600; }
+  fieldset { border: 1px solid var(--sm-line); border-radius: 1.25rem; padding: .9rem 1.1rem; background: var(--sm-paper); }
+  legend { font-weight: 700; padding: 0 .3rem; }
+  table { border-collapse: collapse; width: 100%; background: var(--sm-paper); }
+  th { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--sm-muted); }
+  th, td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--sm-line); }
+
+  :focus-visible { outline: 3px solid var(--sm-focus); outline-offset: 2px; }
+}
+
+
+@layer components {
+  /* Enlace con aspecto de botón y variante secundaria (contorno). */
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; gap: .4rem; font-weight: 700; text-decoration: none;
+    padding: .6rem 1.1rem; border-radius: 999px; background: var(--sm-primary); color: var(--sm-on-primary);
+    box-shadow: 0 10px 22px -14px rgb(16 32 42 / .7);
+  }
+  .button:hover { background: var(--sm-primary-dark); color: var(--sm-on-primary); }
+  button.secondary, .button.secondary {
+    background: var(--sm-paper); color: var(--sm-ink); border: 1.5px solid var(--sm-line-strong); box-shadow: none;
+  }
+  button.secondary:hover:not(:disabled), .button.secondary:hover { background: var(--sm-surface-soft); color: var(--sm-ink); }
+  button.link { background: none; color: var(--sm-accent); padding: .2rem .3rem; text-decoration: underline; }
+
+  /* Pestañas (role=tab): píldoras; la activa en berenjena. */
+  [role='tablist'] { display: flex; flex-wrap: wrap; gap: .4rem; }
+  [role='tab'] { background: var(--sm-paper); color: var(--sm-ink); border: 1px solid var(--sm-line); box-shadow: none; }
+  [role='tab'][aria-selected='true'] { background: var(--sm-ink); color: #fff; border-color: var(--sm-ink); }
+  [role='tab']:hover:not([aria-selected='true']) { background: var(--sm-surface-soft); }
+
+  .muted { color: var(--sm-muted); }
+  .error { color: var(--sm-danger); }
+  .info, .ok { color: var(--sm-success); }
+  .warn { color: var(--sm-warn); }
+  .badge {
+    display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .6rem; border-radius: 999px;
+    font-size: .78rem; font-weight: 700; background: var(--sm-accent-soft); color: var(--sm-accent-dark);
+  }
+  /* Panel blanco con borde y sombra suave, reutilizable. */
+  .panel { background: var(--sm-paper); border: 1px solid rgb(255 255 255 / .9); border-radius: var(--radius-card); padding: 1.1rem 1.25rem; box-shadow: var(--sm-shadow); }
+  [role='alert'] { border-radius: var(--sm-radius); }
+  /* Horas disponibles en verde; la elegida en tinta. */
+  .slots button { min-width: 4.5rem; }
+  .slots button.secondary { background: var(--sm-sage-soft); color: var(--sm-success); border-color: var(--sm-sage-line); }
+  .slots button.secondary:hover:not(:disabled) { background: #cfe8d8; }
+  /* Acción destacada (p. ej. Buscar): petróleo. */
+  button.accent, .button.accent { background: var(--sm-accent); color: #fff; }
+  button.accent:hover:not(:disabled), .button.accent:hover { background: var(--sm-accent-dark); color: #fff; }
+  /* Estado con punto de color: <span class="dot-status"><i class="dot ok"></i>Confirmada</span> */
+  .dot-status { display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 600; color: var(--sm-muted); }
+  .dot { width: .45rem; height: .45rem; border-radius: 50%; display: inline-block; background: var(--sm-accent); }
+  .dot.ok { background: var(--sm-success); } .dot.alert { background: var(--sm-danger); } .dot.star { background: var(--sm-gold); }
+}
+
+/* Opción que no se puede elegir (p. ej. ya hay 5 especialidades). */
+label.off { opacity: .5; }
+
+/* Paneles dentro de una tarjeta: el título arranca arriba, sin margen extra. */
+.card > * > section:first-child > h2:first-child, .card > * > h2:first-child { margin-top: 0; }
+
+/*
+ * Formularios con un mismo orden y alineación en todas las pantallas:
+ * campos en columnas parejas (etiqueta arriba, ayuda abajo), casillas en su propia fila y botones al final.
+ *   <form class="fields"> <label>…</label> … <div class="checks">…</div> <div class="actions">…</div> </form>
+ */
+.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); gap: .9rem 1rem; align-items: start; margin: .75rem 0 1rem; }
+.fields.two { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.fields > label:not(.check) { display: grid; gap: .3rem; align-content: start; font-weight: 600; }
+.fields > label > input:not([type='checkbox']):not([type='radio']), .fields > label > select, .fields > label > textarea { width: 100%; box-sizing: border-box; min-height: 2.75rem; }
+.fields > label small, .fields .hint { font-weight: 400; font-size: .8rem; color: var(--sm-muted); }
+.fields > .wide, .fields > fieldset, .fields > .checks, .fields > .actions, .fields > .check { grid-column: 1 / -1; }
+.fields .check { display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; }
+.fields > .checks { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+.fields > .actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.fields > .actions > p { margin: 0; }
+/* Opciones de casillas (p. ej. especialidades) en columnas parejas. */
+.fields .options { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .45rem 1rem; }

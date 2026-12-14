@@ -1,0 +1,43 @@
+name: frontend-ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - name: Dependencias sin vulnerabilidades altas o criticas (produccion)
+        run: npm audit --omit=dev --audit-level=high
+      - run: npx ng test --watch=false
+      - run: npx ng build
+      - run: docker build -t stylemap-web:ci .
+  mobile:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci
+      - name: Dependencias sin vulnerabilidades altas o criticas (produccion)
+        run: npm audit --omit=dev --audit-level=high
+      - run: npx tsc --noEmit
+      - run: npx expo-doctor
