@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Href, router } from 'expo-router';
 import { get, post, put } from '../api/client';
 import { Pressable, View } from 'react-native';
 import { ClientSheet, ClientTarget } from '../clientSheet';
@@ -312,7 +313,8 @@ function Settings({ managed }: { managed: boolean }) {
         </Card>
       )}
       {independent && <BookingNotice />}
-      <P muted>Servicios, precios y lugar de atención se ajustan por ahora desde la web (Profesional › Ajustes y plan). Los planes con costo se pagan con PSE en la página de pago de la web. StyleMap solo cobra tu suscripción: tus servicios los cobras tú directamente.</P>
+      <Button label="Cambiar o pagar mi plan (PSE)" kind="secondary" onPress={() => router.push('/pagar-plan?para=profesional' as Href)} />
+      <P muted>Servicios, precios y lugar de atención se ajustan por ahora desde la web (Profesional › Ajustes y plan). Los planes con costo se pagan con PSE, aquí o en la web. StyleMap solo cobra tu suscripción: tus servicios los cobras tú directamente.</P>
     </>
   );
 }

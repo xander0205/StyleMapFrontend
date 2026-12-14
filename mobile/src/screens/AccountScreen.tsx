@@ -8,6 +8,7 @@ import { useAction, useLoad } from '../hooks';
 import { isBusinessAccount, money, Plan } from '../api/types';
 import { Button, Card, ErrorText, Field, H2, Loading, P, Screen, Strong } from '../ui';
 import { fonts, palette, radius } from '../theme';
+import { openWeb, PrivacyConsent } from '../legal';
 
 /**
  * Ingresar y crear cuenta con el mismo estilo de la web: un panel visual arriba y un formulario simple. Tras crear la
@@ -21,6 +22,7 @@ export function AccountScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
+  const [consent, setConsent] = useState(false);
   const { busy, error, run } = useAction();
 
   if (session.restoring) {
@@ -48,16 +50,17 @@ export function AccountScreen() {
         {business && <P muted>Las cuentas de negocio administran su negocio y no reservan citas ni toman turnos. La administración completa está en la web.</P>}
         <P muted>Tu sesión queda guardada de forma segura en este teléfono hasta que la cierres.</P>
         <Button label="Cerrar sesión" kind="secondary" onPress={() => void session.logout()} />
+        <P muted>Tus datos: <Text style={s.link} onPress={() => openWeb('/privacidad')}>Política de tratamiento de datos</Text> · <Text style={s.link} onPress={() => openWeb('/terminos')}>Términos y condiciones</Text></P>
       </Screen>
     );
   }
 
   const register = mode === 'register';
-  const valid = email.includes('@') && password.length >= (register ? 10 : 1) && (!register || name.trim().length > 1);
+  const valid = email.includes('@') && password.length >= (register ? 10 : 1) && (!register || (name.trim().length > 1 && consent));
   const submit = () =>
     run(async () => {
       if (register) {
-        await session.register(name, email, password);
+        await session.register(name, email, password, consent);
         router.push('/empezar');
       } else {
         await session.login(email, password);
@@ -90,6 +93,7 @@ export function AccountScreen() {
           </Pressable>
         </View>
       </View>
+      {register && <PrivacyConsent checked={consent} onChange={setConsent} />}
       <ErrorText text={error} />
       <Button label={busy ? (register ? 'Creando…' : 'Ingresando…') : register ? 'Crear cuenta' : 'Ingresar'} disabled={busy || !valid} onPress={() => void submit()} />
       <Pressable onPress={() => setMode(register ? 'login' : 'register')} accessibilityRole="button" style={{ alignSelf: 'center', padding: 8 }}>

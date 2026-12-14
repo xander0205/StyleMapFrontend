@@ -1,6 +1,7 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { get, logoutRemote, onSessionExpired, post, registerTokenStore, restoreSession, setTokens, TokenResponse } from './api/client';
 import { Me } from './api/types';
+import { registerForPush, unregisterPush } from './push';
 import { secureTokenStore } from './token-store';
 
 interface SessionValue {
@@ -8,7 +9,8 @@ interface SessionValue {
   /** true mientras se intenta recuperar la sesión guardada al abrir la app. */
   restoring: boolean;
   login(email: string, password: string): Promise<void>;
-  register(fullName: string, email: string, password: string): Promise<void>;
+  /** acceptPrivacyPolicy: autorización de tratamiento de datos (Ley 1581 de 2012), obligatoria para registrarse. */
+  register(fullName: string, email: string, password: string, acceptPrivacyPolicy: boolean): Promise<void>;
   logout(): Promise<void>;
   reload(): Promise<void>;
 }
@@ -38,6 +40,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     })();
   }, [reload]);
 
+  // Con sesión: pedir permiso de notificaciones y registrar este teléfono (en Expo Go se omite en silencio).
+  const userId = user?.id ?? null;
+  useEffect(() => {
+    if (userId) void registerForPush();
+  }, [userId]);
+
   const login = useCallback(
     async (email: string, password: string) => {
       setTokens(await post<TokenResponse>('/auth/login', { email: email.trim(), password }));
@@ -47,14 +55,15 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   );
 
   const register = useCallback(
-    async (fullName: string, email: string, password: string) => {
-      await post('/auth/register', { email: email.trim(), password, fullName: fullName.trim() });
+    async (fullName: string, email: string, password: string, acceptPrivacyPolicy: boolean) => {
+      await post('/auth/register', { email: email.trim(), password, fullName: fullName.trim(), acceptPrivacyPolicy });
       await login(email, password);
     },
     [login],
   );
 
   const logout = useCallback(async () => {
+    await unregisterPush();
     await logoutRemote();
     setUser(null);
   }, []);

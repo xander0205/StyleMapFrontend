@@ -326,3 +326,21 @@ export function cityLine(city: string, department?: string | null): string {
 export const MAX_SPECIALTIES = 5;
 export interface Specialty { code: string; name: string; description?: string | null }
 export const HEADLINE_HINT = 'Una frase corta que diga a qué te dedicas y en qué te destacas.';
+
+/** Banco de la lista PSE (de la pasarela configurada: simulada o Wompi). */
+export interface PseBank { code: string; name: string }
+
+/** Pasarela configurada en el backend (GET /public/payments/info). */
+export interface PaymentsInfo {
+  provider: string; sandbox: boolean; simulatedBank: boolean; termsRequired: boolean;
+  termsUrl: string | null; personalDataUrl: string | null; phoneRequired: boolean;
+}
+
+export interface PaymentView {
+  id: string; purpose: string; description: string; amount: number; currency: string; status: string;
+  failureReason: string | null; method: string | null; pseBankName: string | null; redirectUrl: string | null;
+}
+
+export const PAYMENT_STATUS_LABEL: Record<string, string> = {
+  PENDING: 'En proceso en el banco', APPROVED: 'Aprobado', DECLINED: 'Rechazado', EXPIRED: 'Vencido sin completar',
+};

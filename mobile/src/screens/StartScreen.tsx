@@ -1,6 +1,6 @@
 import { HEADLINE_HINT, MAX_SPECIALTIES } from '../api/types';
 import { useEffect, useState } from 'react';
-import { router } from 'expo-router';
+import { Href, router } from 'expo-router';
 import { get, post, put } from '../api/client';
 import { City, isBusinessAccount, money, Plan } from '../api/types';
 import { useAction, useLoad } from '../hooks';
@@ -19,6 +19,7 @@ type Kind = 'PROFESSIONAL' | 'BUSINESS';
 export function StartScreen({ initial }: { initial?: 'profesional' | 'negocio' }) {
   const { user, reload } = useSession();
   const [step, setStep] = useState<Step>('choose');
+  const [bizId, setBizId] = useState<string | null>(null);
   const [kind, setKind] = useState<Kind>('PROFESSIONAL');
   const { busy, error, run } = useAction();
 
@@ -62,6 +63,8 @@ export function StartScreen({ initial }: { initial?: 'profesional' | 'negocio' }
   const createBusiness = () =>
     run(async () => {
       const biz = await post<{ id: string }>('/businesses', { name: bizName.trim() });
+      setBizId(biz.id);
+      setBizId(biz.id);
       await post(`/businesses/${biz.id}/branches`, { name: branchName.trim(), addressLine: address.trim(), cityId: city!.id });
       await reload();
       setStep('plan');
@@ -127,7 +130,10 @@ export function StartScreen({ initial }: { initial?: 'profesional' | 'negocio' }
             {p.description ? <P muted>{p.description}</P> : null}
           </Card>
         ))}
-        {paid && <P muted>Los planes con costo se pagan con PSE en la página de pago de StyleMap en la web (Ajustes y plan). Mientras tanto empiezas con el plan gratis.</P>}
+        {paid && <P muted>Los planes con costo se pagan con PSE (débito desde tu banco), aquí mismo o en la web. Si prefieres, empiezas con el plan gratis y pagas después.</P>}
+        {paid && (kind === 'PROFESSIONAL' || bizId) && (
+          <Button label="Pagar ahora con PSE" onPress={() => router.push(`/pagar-plan?para=${kind === 'PROFESSIONAL' ? 'profesional' : 'negocio'}&plan=${plan!.code}${bizId ? `&negocio=${bizId}` : ''}` as Href)} />
+        )}
         <ErrorText text={plans.error} />
         <Button label={paid ? 'Empezar gratis y pagar después' : 'Empezar'} disabled={!plan} onPress={finish} />
       </Screen>

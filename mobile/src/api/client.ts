@@ -5,6 +5,8 @@
  * EXPO_PUBLIC_API_URL debe apuntar a una IP alcanzable desde el teléfono (no "localhost"), p. ej. http://192.168.1.50:8085
  */
 export const API_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8085';
+/** Web pública (páginas legales y resultado de pagos). En preproductivo es el mismo dominio de la API. */
+export const WEB_URL = process.env.EXPO_PUBLIC_WEB_URL ?? API_URL;
 
 export interface TokenResponse {
   accessToken: string;
@@ -142,6 +144,7 @@ export function message(e: unknown): string {
 export const get = <T>(path: string, query?: Options['query']) => api<T>('GET', path, { query });
 export const post = <T>(path: string, body?: unknown, idempotencyKey?: string) => api<T>('POST', path, { body, idempotencyKey });
 export const put = <T>(path: string, body?: unknown) => api<T>('PUT', path, { body });
+export const del = <T>(path: string, query?: Options['query']) => api<T>('DELETE', path, { query });
 
 /** Revoca la familia de tokens en el servidor (sin esperar respuesta si no hay red). */
 export async function logoutRemote(): Promise<void> {
