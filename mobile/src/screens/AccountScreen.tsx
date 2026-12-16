@@ -58,6 +58,8 @@ export function AccountScreen() {
         {!business && <PlansCard professional={!!u.professional} />}
         {u.professional && <P muted>Tu área de trabajo está en la pestaña «Profesional». También puedes reservar como cliente.</P>}
         {business && <P muted>Las cuentas de negocio administran su negocio y no reservan citas ni toman turnos. La administración completa está en la web.</P>}
+        <Option icon="i" title="Cómo usar StyleMap" text="Guía paso a paso para clientes, profesionales y negocios." testID="guide"
+          onPress={() => router.push('/como-usar')} />
         <Option icon="?" title="Ayuda y preguntas frecuentes" text="Resuelve tus dudas o escríbenos por WhatsApp." testID="help"
           onPress={() => router.push('/ayuda')} />
         <Option icon="!" title="Reportar una falla o sugerencia" text="Cuéntanos qué falló o qué te gustaría; verás cuando lo corrijamos." testID="feedback"
@@ -114,6 +116,9 @@ export function AccountScreen() {
       <Pressable onPress={() => setMode(register ? 'login' : 'register')} accessibilityRole="button" style={{ alignSelf: 'center', padding: 8 }}>
         <Text style={s.switch}>{register ? '¿Ya tienes una cuenta? ' : '¿Aún no tienes una cuenta? '}
           <Text style={s.link}>{register ? 'Inicia sesión' : 'Regístrate gratis'}</Text></Text>
+      </Pressable>
+      <Pressable onPress={() => router.push('/como-usar')} accessibilityRole="link" style={{ alignSelf: 'center', padding: 8 }}>
+        <Text style={s.switch}>¿Primera vez? <Text style={s.link}>Cómo usar StyleMap</Text></Text>
       </Pressable>
       <Pressable onPress={() => router.push('/ayuda')} accessibilityRole="link" style={{ alignSelf: 'center', padding: 8 }}>
         <Text style={s.switch}>¿Tienes dudas? <Text style={s.link}>Ayuda y preguntas frecuentes</Text></Text>

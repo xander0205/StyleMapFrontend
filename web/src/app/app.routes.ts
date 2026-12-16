@@ -34,6 +34,12 @@ export const routes: Routes = [
     title: 'Explorar · StyleMap',
   },
   {
+    // Instructivo práctico para clientes, profesionales y negocios (en el menú superior para todos).
+    path: 'como-usar',
+    loadComponent: () => import('./features/guide/guide-page').then((m) => m.GuidePage),
+    title: 'Cómo usar StyleMap · StyleMap',
+  },
+  {
     path: 'sede/:branchId',
     loadComponent: () => import('./features/marketplace/branch-page').then((m) => m.BranchPage),
     title: 'Sede · StyleMap',

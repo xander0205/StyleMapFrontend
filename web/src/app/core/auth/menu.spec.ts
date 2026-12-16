@@ -7,7 +7,7 @@ describe('menú y quién reserva', () => {
   it('una cuenta de negocio sin perfil profesional no reserva ni ve "Mis turnos"', () => {
     const owner = me({ roles: [{ role: 'BUSINESS_OWNER' }] as Me['roles'] });
     expect(canBook(owner)).toBe(false);
-    expect(menuFor(owner).map((i) => i.path)).toEqual(['/explorar', '/negocio']);
+    expect(menuFor(owner).map((i) => i.path)).toEqual(['/explorar', '/negocio', '/como-usar']);
     expect(homeFor(owner)).toBe('/negocio');
   });
 
@@ -16,6 +16,6 @@ describe('menú y quién reserva', () => {
     expect(canBook(me({}))).toBe(true);
     const pro = me({ professional: true });
     expect(canBook(pro)).toBe(true);
-    expect(menuFor(pro).map((i) => i.path)).toEqual(['/explorar', '/cliente', '/profesional']);
+    expect(menuFor(pro).map((i) => i.path)).toEqual(['/explorar', '/cliente', '/profesional', '/como-usar']);
   });
 });

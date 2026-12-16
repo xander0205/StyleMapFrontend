@@ -1030,3 +1030,17 @@ irrenunciables (Ley 1480 de 2011, Ley 1581 de 2012) y deben pasar por revisión 
 - Pruebas: backend `PreproductionIntegrationTests.pilotTermsAreAcceptedApartAndOlderAccountsMustAcceptThem` y
   `FeedbackIntegrationTests`; web `register.spec.ts` (piloto) y `feedback-page.spec.ts`; app `tsc` y
   `expo export --platform android`.
+
+### Instructivo «Cómo usar StyleMap» (2026-12-16)
+
+- Pedido de Alexander: una guía práctica y sencilla en el menú para quienes se registran (clientes, profesionales y
+  negocios), en la web y en la app.
+- **Web (IMPLEMENTADO)**: página `/como-usar` con pestañas Clientes, Profesionales y Negocios; 7 pasos cortos por
+  pestaña con el nombre real del botón o sección y «Dónde» está; botón para seguir (Explorar, crear perfil, registrar
+  o ir a mi negocio). «Cómo usar» está en el menú superior para todos (también sin sesión) y en el pie de página. Abre
+  la pestaña de la cuenta con sesión o la de `?para=clientes|profesionales|negocios`.
+- **App (IMPLEMENTADO)**: pantalla `/como-usar` con los mismos textos (`mobile/src/guide.ts` = `web/src/app/shared/guide.ts`,
+  mantener iguales). Enlaces en Explorar («¿Primera vez?»), Mi cuenta, Ingresar y Ayuda. Los pasos que por ahora solo
+  se hacen en la web (administración del negocio, agenda independiente, reseñas) lo dicen («En la web: …»).
+- Pruebas: web `guide-page.spec.ts`, `menu.spec.ts`, `app.spec.ts` (65 en total); app `tsc` y
+  `expo export --platform android`.

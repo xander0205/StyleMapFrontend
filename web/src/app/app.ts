@@ -77,6 +77,7 @@ import { problemMessage } from './core/api/api.models';
             <p class="f-title">Producto</p>
             <a routerLink="/explorar">Explorar</a>
             <a routerLink="/" fragment="planes">Planes</a>
+            <a routerLink="/como-usar">Cómo usar StyleMap</a>
             <a routerLink="/" fragment="ayuda">Preguntas frecuentes</a>
           </div>
           <div>

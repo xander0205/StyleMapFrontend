@@ -13,7 +13,9 @@ const BUSINESS_ROLES = ['BUSINESS_OWNER', 'BUSINESS_ADMIN', 'BRANCH_ADMIN', 'BRA
  */
 export function menuFor(user: Me | null): MenuItem[] {
   const items: MenuItem[] = [{ path: '/explorar', label: 'Explorar' }];
-  if (!user) return items;
+  // El instructivo va siempre al final, también sin sesión.
+  const guide: MenuItem = { path: '/como-usar', label: 'Cómo usar' };
+  if (!user) return [...items, guide];
   const roles = (user.roles ?? []).map((r) => r.role);
   // Las cuentas de negocio no reservan ni toman turnos: no tienen "Mis turnos".
   if (canBook(user)) items.push({ path: '/cliente', label: 'Mis turnos' });
@@ -21,7 +23,7 @@ export function menuFor(user: Me | null): MenuItem[] {
   if (roles.some((r) => BUSINESS_ROLES.includes(r))) items.push({ path: '/negocio', label: 'Negocio' });
   if (roles.includes('ORGANIZATION_ADMIN')) items.push({ path: '/organizacion', label: 'Organización' });
   if (roles.includes('PLATFORM_ADMIN')) items.push({ path: '/plataforma', label: 'Plataforma' });
-  return items;
+  return [...items, guide];
 }
 
 /** Página de inicio tras ingresar, según el rol. */

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { get } from '../api/client';
-import { View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { fonts, palette } from '../theme';
 import { BranchCard, City, money, Page, ProfessionalCard, QueueLoad, cityLine } from '../api/types';
 import { QueueLight } from '../queueLight';
 import { Avatar } from '../avatar';
@@ -35,6 +37,9 @@ export function ExploreScreen() {
 
   return (
     <Screen title="Explorar" brand>
+      <Pressable onPress={() => router.push('/como-usar')} accessibilityRole="link" style={{ alignSelf: 'flex-start', paddingVertical: 4 }} testID="guide-link">
+        <Text style={{ fontFamily: fonts.bold, fontSize: 14, color: palette.accent }}>¿Primera vez? Cómo usar StyleMap ›</Text>
+      </Pressable>
       <Row>
         <Chip label="Sedes" selected={kind === 'branches'} onPress={() => setKind('branches')} />
         <Chip label="Profesionales" selected={kind === 'professionals'} onPress={() => setKind('professionals')} />

@@ -15,8 +15,8 @@ describe('App', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('.brand')?.textContent).toContain('StyleMap');
-    // Sin sesión el menú solo ofrece Explorar; las demás áreas dependen del rol.
-    expect(el.querySelectorAll('nav a').length).toBe(1);
+    // Sin sesión el menú ofrece Explorar y Cómo usar; las demás áreas dependen del rol.
+    expect([...el.querySelectorAll('nav a')].map((a) => a.textContent?.trim())).toEqual(['Explorar', 'Cómo usar']);
     expect(el.querySelector('.account')?.textContent).toContain('Ingresar');
   });
 

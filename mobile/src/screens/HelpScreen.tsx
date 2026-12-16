@@ -40,6 +40,10 @@ export function HelpScreen() {
         {email && <Text style={s.contactSmall}>{email}</Text>}
       </View>
 
+      <Pressable onPress={() => router.push('/como-usar')} accessibilityRole="link" style={{ paddingVertical: 4 }} testID="help-guide">
+        <Text style={s.guide}>¿Primera vez? Mira la guía «Cómo usar StyleMap» ›</Text>
+      </Pressable>
+
       <Row>
         {FAQ_AUDIENCES.map((a) => (
           <Chip key={a.id} label={a.label} selected={tab === a.id} onPress={() => { setTab(a.id); setOpen(null); }} />
@@ -76,6 +80,7 @@ const s = StyleSheet.create({
   waText: { fontFamily: fonts.bold, color: '#fff', fontSize: 15 },
   mail: { backgroundColor: '#fff' },
   mailText: { fontFamily: fonts.bold, color: palette.ink, fontSize: 15 },
+  guide: { fontFamily: fonts.bold, fontSize: 15, color: palette.accent },
   list: { backgroundColor: palette.paper, borderRadius: 20, paddingHorizontal: 16 },
   item: { borderBottomWidth: 1, borderBottomColor: palette.mist },
   q: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 15, minHeight: 44 },
