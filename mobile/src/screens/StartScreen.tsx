@@ -74,8 +74,8 @@ export function StartScreen({ initial }: { initial?: 'profesional' | 'negocio' }
   if (!user) {
     return (
       <Screen title="Empezar" brand onBack={() => router.replace('/cuenta')}>
-        <P>Primero ingresa o crea tu cuenta.</P>
-        <Button label="Ingresar o crear cuenta" onPress={() => router.replace('/cuenta')} />
+        <P>Primero crea tu cuenta gratis. Si ya tienes una, puedes ingresar desde ahí.</P>
+        <Button label="Crear cuenta" onPress={() => router.replace('/cuenta?modo=registro')} />
       </Screen>
     );
   }

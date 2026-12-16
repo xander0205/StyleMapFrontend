@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { get } from '../api/client';
 import { ContactEditor, NotificationSettings } from '../accountSettings';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useSession } from '../session';
 import { useAction, useLoad } from '../hooks';
 import { isBusinessAccount, money, Plan } from '../api/types';
@@ -19,7 +19,10 @@ import { BranchesAdminCard } from '../branchAdmin';
  */
 export function AccountScreen() {
   const session = useSession();
-  const [mode, setMode] = useState<'login' | 'register'>('login');
+  // ?modo=registro (desde /registro o «Crear cuenta») abre directo el formulario para crear cuenta.
+  const { modo } = useLocalSearchParams<{ modo?: string }>();
+  const [mode, setMode] = useState<'login' | 'register'>(modo === 'registro' ? 'register' : 'login');
+  useEffect(() => { if (modo === 'registro') setMode('register'); }, [modo]);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

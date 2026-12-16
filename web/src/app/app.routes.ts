@@ -11,6 +11,7 @@ export const routes: Routes = [
   {
     path: 'empezar',
     canActivate: [authGuard],
+    data: { authPage: 'registro' },
     loadComponent: () => import('./features/onboarding/onboarding').then((m) => m.Onboarding),
     title: 'Cómo quieres usar StyleMap · StyleMap',
   },
