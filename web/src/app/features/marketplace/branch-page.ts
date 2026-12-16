@@ -37,13 +37,31 @@ import { money, problemMessage, cityLine } from '../../core/api/api.models';
                 target="_blank" rel="noopener noreferrer">Ver en el mapa</a>
             }
           </p>
+          @if (d.phone) {
+            <p class="muted">Teléfono: <a [href]="'tel:' + d.phone">{{ d.phone }}</a> ·
+              <a [href]="'https://wa.me/' + d.phone.replace('+', '')" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+          }
           </div>
         </div>
-        @if (session.user()) {
+        @if (session.user() && (!d.status || d.status === 'ACTIVE')) {
           <button type="button" class="secondary" (click)="toggleFavorite()" [attr.aria-pressed]="favorite()">
             {{ favorite() ? '♥ En favoritos' : '♡ Agregar a favoritos' }}</button>
         }
       </header>
+      @if (d.status && d.status !== 'ACTIVE') {
+        <section class="closed" role="status" data-testid="closed-notice">
+          @if (d.status === 'TEMPORARILY_CLOSED') {
+            <h2>Cerrada temporalmente</h2>
+            <p>{{ d.reopensOn ? 'Reabre el ' + longDay(d.reopensOn) + '.' : 'Por ahora no recibe reservas ni turnos.' }}
+              {{ d.closureReason ? 'Motivo: ' + d.closureReason + '.' : '' }}</p>
+            <p class="muted">Si ya tenías una cita, sigue registrada: revísala en Mis turnos.</p>
+          } @else {
+            <h2>Esta sede ya no está disponible</h2>
+            <p class="muted">Si tenías una cita, revísala en Mis turnos.</p>
+          }
+          <a routerLink="/explorar" class="button secondary">Buscar otros lugares</a>
+        </section>
+      } @else {
       <div class="row">
         @if (!bookable()) { <p class="muted">Las cuentas de negocio no reservan citas ni toman turnos.</p> }
         @if (d.appointmentsEnabled && bookable()) { <a [routerLink]="['/reservar', d.id]" class="button">Tomar turno</a> }
@@ -102,6 +120,7 @@ import { money, problemMessage, cityLine } from '../../core/api/api.models';
           </div>
         }
       </section>
+      }
       @if (error()) { <p role="alert" class="error">{{ error() }}</p> }
     }
   `,
@@ -113,6 +132,8 @@ import { money, problemMessage, cityLine } from '../../core/api/api.models';
     .team li { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
     .ident { display: flex; gap: 1rem; align-items: center; }
     section { margin-top: 1.2rem; }
+    .closed { border: 1px solid var(--sm-line); border-radius: 10px; padding: .8rem 1rem; }
+    .closed h2 { margin-top: 0; }
     .app-banner { margin: 0 0 .8rem; padding: .45rem .7rem; border: 1px solid var(--sm-line); border-radius: 8px; font-size: .92rem; }
   `,
 })
@@ -125,20 +146,34 @@ export class BranchPage {
   protected readonly session = inject(Session);
   protected readonly bookable = computed(() => canBook(this.session.user()));
   protected readonly money = money;
+  protected longDay(iso: string): string {
+    return new Date(iso + 'T12:00:00').toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
+  }
   protected readonly reviewPage = signal(0);
   protected readonly favorite = signal(false);
   protected readonly error = signal<string | null>(null);
 
   protected readonly detail = rxResource({ params: () => this.branchId(), stream: ({ params }) => this.api.branch(params) });
   protected readonly queue = rxResource({
-    params: () => (this.detail.value()?.queueEnabled ? this.branchId() : undefined),
+    params: () => (this.openId() && this.detail.value()?.queueEnabled ? this.openId() : undefined),
     stream: ({ params }) => (params ? this.queueApi.publicQueue(params).pipe(catchError(() => of(undefined))) : of(undefined)),
   });
-  protected readonly hours = rxResource({ params: () => this.branchId(), stream: ({ params }) => this.booking.hours(params) });
-  protected readonly catalog = rxResource({ params: () => this.branchId(), stream: ({ params }) => this.booking.catalog(params) });
+  /** Solo una sede abierta carga horario, servicios y reseñas (cerrada: solo el aviso). */
+  private readonly openId = computed(() => {
+    const d = this.detail.hasValue() ? this.detail.value() : undefined;
+    return d && (!d.status || d.status === 'ACTIVE') ? d.id : undefined;
+  });
+  protected readonly hours = rxResource({
+    params: () => this.openId(),
+    stream: ({ params }) => (params ? this.booking.hours(params) : of(undefined)),
+  });
+  protected readonly catalog = rxResource({
+    params: () => this.openId(),
+    stream: ({ params }) => (params ? this.booking.catalog(params) : of(undefined)),
+  });
   protected readonly reviews = rxResource({
-    params: () => ({ id: this.branchId(), page: this.reviewPage() }),
-    stream: ({ params }) => this.api.branchReviews(params.id, params.page),
+    params: () => (this.openId() ? { id: this.openId()!, page: this.reviewPage() } : undefined),
+    stream: ({ params }) => (params ? this.api.branchReviews(params.id, params.page) : of(undefined)),
   });
   /** Banner "Descarga la app": solo en Android y si la plataforma publico el enlace (PUBLIC_ANDROID_APP_URL). */
   private readonly appLinks = rxResource({

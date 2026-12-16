@@ -79,7 +79,32 @@ export interface BranchView {
   version: number;
   /** Enlace corto publico: https://<dominio>/s/<slug> (el de los QR). */
   slug: string;
+  phone?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  /** Solo si status = TEMPORARILY_CLOSED (opcional). */
+  reopensOn?: string | null;
+  closureReason?: string | null;
+  closedAt?: string | null;
 }
+
+/** Estados de una sede: abierta, cerrada temporalmente o cerrada definitivamente (solo Plataforma la reabre). */
+export type BranchStatus = 'ACTIVE' | 'TEMPORARILY_CLOSED' | 'CLOSED';
+
+export const BRANCH_STATUS_LABEL: Record<string, string> = {
+  ACTIVE: 'Abierta', TEMPORARILY_CLOSED: 'Cerrada temporalmente', CLOSED: 'Cerrada definitivamente',
+};
+
+/** Lo que se edita de una sede (lo que no se envía no cambia). */
+export interface BranchChanges {
+  name?: string; addressLine?: string; city?: string; cityId?: string; phone?: string;
+  latitude?: number | null; longitude?: number | null; clearLocation?: boolean;
+  appointmentsEnabled?: boolean; queueEnabled?: boolean; onlineBookingEnabled?: boolean; slug?: string;
+}
+
+export interface ClosureImpact { futureAppointments: number; activeTickets: number; customers: number; }
+
+export interface ClosedBranch { id: string; businessName: string; name: string; city: string; closedAt: string | null; }
 
 /** Respuesta de /api/v1/public/branch-links/{slug}. */
 export interface BranchLink { branchId: string; slug: string; }
@@ -814,6 +839,11 @@ export interface BranchDetail {
   cityId?: string | null;
   department?: string | null;
   logoUrl?: string | null;
+  /** ACTIVE, TEMPORARILY_CLOSED o CLOSED. Cerrada: la ficha muestra el aviso y no se reserva. */
+  status?: string;
+  reopensOn?: string | null;
+  closureReason?: string | null;
+  phone?: string | null;
 }
 
 export interface Reputation {

@@ -87,6 +87,16 @@ export interface BranchDetail {
   department?: string | null;
   logoUrl?: string | null;
   team?: { professionalUserId: string; displayName: string; publicProfile: boolean; photoUrl?: string | null }[];
+  /** ACTIVE, TEMPORARILY_CLOSED o CLOSED: cerrada no recibe reservas ni turnos. */
+  status?: string;
+  reopensOn?: string | null;
+  closureReason?: string | null;
+  phone?: string | null;
+}
+
+/** Fecha "2027-01-10" como "domingo 10 de enero". */
+export function longDay(iso: string): string {
+  return new Date(iso + 'T12:00:00').toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
 }
 
 export interface PublicService {

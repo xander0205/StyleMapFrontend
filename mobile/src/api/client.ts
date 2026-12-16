@@ -75,7 +75,8 @@ export function newKey(): string {
   return 'm-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
 }
 
-type Options = { body?: unknown; idempotencyKey?: string; query?: Record<string, string | string[] | number | null | undefined> };
+type Options = { body?: unknown; idempotencyKey?: string; ifMatch?: string;
+  query?: Record<string, string | string[] | number | null | undefined> };
 
 function url(path: string, query?: Options['query']): string {
   const parts: string[] = [];
@@ -90,6 +91,7 @@ async function raw(method: string, path: string, opts: Options, withAuth: boolea
   const headers: Record<string, string> = { Accept: 'application/json', 'X-Client-Type': 'mobile' };
   if (opts.body !== undefined) headers['Content-Type'] = 'application/json';
   if (opts.idempotencyKey) headers['Idempotency-Key'] = opts.idempotencyKey;
+  if (opts.ifMatch) headers['If-Match'] = opts.ifMatch;
   if (withAuth && accessToken) headers.Authorization = `Bearer ${accessToken}`;
   return fetch(url(path, opts.query), {
     method,
@@ -145,6 +147,8 @@ export const get = <T>(path: string, query?: Options['query']) => api<T>('GET', 
 export const post = <T>(path: string, body?: unknown, idempotencyKey?: string) => api<T>('POST', path, { body, idempotencyKey });
 export const put = <T>(path: string, body?: unknown) => api<T>('PUT', path, { body });
 export const del = <T>(path: string, query?: Options['query']) => api<T>('DELETE', path, { query });
+/** PATCH con la versión del recurso (If-Match) para no pisar cambios de otra persona. */
+export const patch = <T>(path: string, body: unknown, version: number) => api<T>('PATCH', path, { body, ifMatch: `"${version}"` });
 
 /** Revoca la familia de tokens en el servidor (sin esperar respuesta si no hay red). */
 export async function logoutRemote(): Promise<void> {

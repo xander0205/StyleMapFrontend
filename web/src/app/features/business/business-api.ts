@@ -2,8 +2,10 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import {
+  BranchChanges,
   BranchOffering,
   BranchView,
+  ClosureImpact,
   BusinessProfessional,
   ProfessionalServiceSetting,
   BusinessView,
@@ -33,8 +35,30 @@ export class BusinessApi {
 
   /** Cambia el enlace corto de la sede (/s/<slug>). Usa la version para no pisar cambios de otra persona. */
   updateBranchSlug(branch: BranchView, slug: string): Observable<BranchView> {
-    return this.http.patch<BranchView>(`/api/v1/branches/${enc(branch.id)}`, { slug },
+    return this.updateBranch(branch, { slug });
+  }
+
+  /** Edita la sede (lo que no se envía no cambia). Con la versión para no pisar cambios de otra persona. */
+  updateBranch(branch: BranchView, changes: BranchChanges): Observable<BranchView> {
+    return this.http.patch<BranchView>(`/api/v1/branches/${enc(branch.id)}`, changes,
       { headers: { 'If-Match': `"${branch.version}"` } });
+  }
+
+  closureImpact(branchId: string): Observable<ClosureImpact> {
+    return this.http.get<ClosureImpact>(`/api/v1/branches/${enc(branchId)}/closure-impact`);
+  }
+
+  closeBranch(branchId: string, req: { permanent: boolean; reopensOn?: string | null; reason?: string | null;
+    confirmation?: string }): Observable<{ branch: BranchView; impact: ClosureImpact }> {
+    return this.http.post<{ branch: BranchView; impact: ClosureImpact }>(`/api/v1/branches/${enc(branchId)}/close`, req);
+  }
+
+  reopenBranch(branchId: string): Observable<BranchView> {
+    return this.http.post<BranchView>(`/api/v1/branches/${enc(branchId)}/reopen`, {});
+  }
+
+  notifyClosure(branchId: string, message: string): Observable<{ notified: number }> {
+    return this.http.post<{ notified: number }>(`/api/v1/branches/${enc(branchId)}/closure-notice`, { message });
   }
 
   /** Logo del negocio (multipart). La imagen ya viene reducida desde el navegador. */

@@ -10,6 +10,7 @@ import { Button, Card, ErrorText, Field, H2, Loading, P, Screen, Strong } from '
 import { fonts, palette, radius } from '../theme';
 import { openWeb, PrivacyConsent } from '../legal';
 import { BranchLinksCard } from '../shareQr';
+import { BranchesAdminCard } from '../branchAdmin';
 
 /**
  * Ingresar y crear cuenta con el mismo estilo de la web: un panel visual arriba y un formulario simple. Tras crear la
@@ -44,6 +45,7 @@ export function AccountScreen() {
           <P muted>{u.email}</P>
           <P muted>{business ? 'Cuenta de negocio (administradora)' : u.professional ? 'Profesional y cliente' : 'Cliente'}</P>
         </Card>
+        {business && <BranchesAdminCard />}
         {business && <BranchLinksCard />}
         <ContactEditor />
         <NotificationSettings />
