@@ -77,7 +77,15 @@ export interface BranchView {
   status: string;
   operatingContextId: string;
   version: number;
+  /** Enlace corto publico: https://<dominio>/s/<slug> (el de los QR). */
+  slug: string;
 }
+
+/** Respuesta de /api/v1/public/branch-links/{slug}. */
+export interface BranchLink { branchId: string; slug: string; }
+
+/** Respuesta de /api/v1/public/app-links. */
+export interface AppLinks { androidAppUrl: string | null; }
 
 export interface NewBranchRequest {
   name: string;

@@ -38,6 +38,11 @@ export const routes: Routes = [
     title: 'Sede · StyleMap',
   },
   {
+    path: 's/:slug',
+    loadComponent: () => import('./features/marketplace/short-link-page').then((m) => m.ShortLinkPage),
+    title: 'Sede · StyleMap',
+  },
+  {
     path: 'p/:userId',
     loadComponent: () => import('./features/marketplace/professional-public-page').then((m) => m.ProfessionalPublicPage),
     title: 'Profesional · StyleMap',

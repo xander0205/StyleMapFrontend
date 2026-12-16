@@ -9,6 +9,7 @@ import { isBusinessAccount, money, Plan } from '../api/types';
 import { Button, Card, ErrorText, Field, H2, Loading, P, Screen, Strong } from '../ui';
 import { fonts, palette, radius } from '../theme';
 import { openWeb, PrivacyConsent } from '../legal';
+import { BranchLinksCard } from '../shareQr';
 
 /**
  * Ingresar y crear cuenta con el mismo estilo de la web: un panel visual arriba y un formulario simple. Tras crear la
@@ -43,6 +44,7 @@ export function AccountScreen() {
           <P muted>{u.email}</P>
           <P muted>{business ? 'Cuenta de negocio (administradora)' : u.professional ? 'Profesional y cliente' : 'Cliente'}</P>
         </Card>
+        {business && <BranchLinksCard />}
         <ContactEditor />
         <NotificationSettings />
         {!business && <PlansCard professional={!!u.professional} />}

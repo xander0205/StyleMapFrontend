@@ -7,7 +7,7 @@ import { firstValueFrom, of } from 'rxjs';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BusinessApi } from './business-api';
 import { BookingNotice } from '../booking/booking-notice';
-import { BusinessView, City, problemMessage, cityLine } from '../../core/api/api.models';
+import { BranchView, BusinessView, City, problemMessage, cityLine } from '../../core/api/api.models';
 import { CityPicker } from '../../shared/city-picker';
 import { Avatar } from '../../shared/avatar';
 import { ImageUpload } from '../../shared/image-upload';
@@ -26,11 +26,12 @@ import { NotificationPrefs } from '../notifications/notification-prefs';
 import { NotificationInbox } from '../notifications/notification-inbox';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AgendaCalendar } from '../professional/agenda-calendar';
+import { BranchQr } from './branch-qr';
 
 /** Fases 2-4: negocio, sedes, catálogo, equipo y agenda de sede. Solo muestra lo que el backend autoriza para el usuario. */
 @Component({
   selector: 'app-business-page',
-  imports: [ReactiveFormsModule, RouterLink, BookingNotice, CatalogPanel, TeamPanel, SchedulePanel, BranchAppointments, QueuePanel, ReviewsPanel, BillingPanel, BusinessWorkClaims, ManagedProfessionals, CityPicker, Avatar, ImageUpload, CheckIn, ServiceMetricsPanel, ContactDetails, NotificationPrefs, NotificationInbox, AgendaCalendar],
+  imports: [ReactiveFormsModule, RouterLink, BookingNotice, CatalogPanel, TeamPanel, SchedulePanel, BranchAppointments, QueuePanel, ReviewsPanel, BillingPanel, BusinessWorkClaims, ManagedProfessionals, CityPicker, Avatar, ImageUpload, CheckIn, ServiceMetricsPanel, ContactDetails, NotificationPrefs, NotificationInbox, AgendaCalendar, BranchQr],
   template: `
     <h1>Mis negocios</h1>
     <p class="muted">Hola, {{ session.user()?.fullName }}. Aquí ves solo los negocios y sedes donde tienes un rol.</p>
@@ -142,17 +143,23 @@ import { AgendaCalendar } from '../professional/agenda-calendar';
         } @else {
           @if (!branches.value()?.length) { <p>Sin sedes todavía.</p> }
           <table>
-            <thead><tr><th>Sede</th><th>Ciudad</th><th>Cita con hora</th><th>Fila</th><th>Zona horaria</th></tr></thead>
+            <thead><tr><th>Sede</th><th>Ciudad</th><th>Cita con hora</th><th>Fila</th><th>Zona horaria</th><th>Enlace y QR</th></tr></thead>
             <tbody>
               @for (s of branches.value(); track s.id) {
                 <tr>
                   <td>{{ s.name }}</td><td>{{ cityLine(s.city, s.department) }}</td>
                   <td>{{ s.appointmentsEnabled ? 'Sí' : 'No' }}</td><td>{{ s.queueEnabled ? 'Sí' : 'No' }}</td>
                   <td>{{ s.timezone }}</td>
+                  <td><button type="button" class="secondary" (click)="qrBranch.set(s)" [attr.aria-label]="'Mi QR de ' + s.name"
+                    data-testid="my-qr">Mi QR</button></td>
                 </tr>
               }
             </tbody>
           </table>
+          @if (qrBranch(); as qb) {
+            <app-branch-qr [branch]="qb" [businessName]="biz.name" [logoUrl]="biz.logoUrl"
+              (changed)="qrBranch.set($event); branches.reload()" (closed)="qrBranch.set(null)" />
+          }
         }
 
         <h3>Nueva sede</h3>
@@ -264,6 +271,8 @@ export class BusinessPage {
   private readonly fb = inject(FormBuilder).nonNullable;
   protected readonly selected = signal<BusinessView | null>(null);
   protected readonly busy = signal(false);
+  /** Sede cuyo "Mi QR" está abierto. */
+  protected readonly qrBranch = signal<BranchView | null>(null);
   protected readonly branchCity = signal<City | null>(null);
   protected readonly branchCityText = signal('');
   protected readonly error = signal<string | null>(null);

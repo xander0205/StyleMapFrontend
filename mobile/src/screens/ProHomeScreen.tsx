@@ -8,6 +8,8 @@ import { PAGE_SIZE, pageOf, addDays, AgendaEntry, Appointment, CheckInResult, da
 import { useNav } from '../nav';
 import { Avatar } from '../avatar';
 import { Option } from './AccountScreen';
+import { ShareLink } from '../shareQr';
+import { WEB_URL } from '../api/client';
 import { useAction, useInterval, useLoad } from '../hooks';
 import { useSession } from '../session';
 import { Button, Card, Chip, ErrorText, Field, H2, Loading, OkText, P, Pager, Row, Screen, Strong } from '../ui';
@@ -60,6 +62,12 @@ function Home({ profile, go }: { profile: MyProfile | undefined; go: (s: Section
             </View>
           </View>
           <Button label="Ver como cliente" kind="secondary" onPress={() => nav.push({ name: 'professional', userId: profile.userId })} />
+        </Card>
+      )}
+      {profile?.publicProfileEnabled && (
+        <Card>
+          <ShareLink title="Mi enlace y QR" url={`${WEB_URL}/p/${profile.userId}`}
+            message={`Reserva conmigo, ${profile.displayName}, en StyleMap:`} />
         </Card>
       )}
       <CheckInCard />

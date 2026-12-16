@@ -22,6 +22,10 @@ import { money, problemMessage, cityLine } from '../../core/api/api.models';
   template: `
     @if (detail.error()) { <p role="alert">Esta sede no existe o no está activa.</p> }
     @if (detail.value(); as d) {
+      @if (androidAppUrl(); as appUrl) {
+        <p class="app-banner" role="note">¿Usas Android? <a [href]="appUrl" rel="noopener">Descarga la app de StyleMap</a>
+          para recibir avisos de tus turnos.</p>
+      }
       <header class="head">
         <div class="ident">
           <app-avatar kind="logo" [src]="d.logoUrl" [name]="d.businessName" [size]="72" [alt]="'Logo de ' + d.businessName" />
@@ -109,6 +113,7 @@ import { money, problemMessage, cityLine } from '../../core/api/api.models';
     .team li { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
     .ident { display: flex; gap: 1rem; align-items: center; }
     section { margin-top: 1.2rem; }
+    .app-banner { margin: 0 0 .8rem; padding: .45rem .7rem; border: 1px solid var(--sm-line); border-radius: 8px; font-size: .92rem; }
   `,
 })
 export class BranchPage {
@@ -135,6 +140,12 @@ export class BranchPage {
     params: () => ({ id: this.branchId(), page: this.reviewPage() }),
     stream: ({ params }) => this.api.branchReviews(params.id, params.page),
   });
+  /** Banner "Descarga la app": solo en Android y si la plataforma publico el enlace (PUBLIC_ANDROID_APP_URL). */
+  private readonly appLinks = rxResource({
+    params: () => (isAndroid() ? true : undefined),
+    stream: ({ params }) => (params ? this.api.appLinks().pipe(catchError(() => of(undefined))) : of(undefined)),
+  });
+  protected readonly androidAppUrl = computed(() => this.appLinks.value()?.androidAppUrl ?? null);
   private readonly favorites = rxResource({
     params: () => this.session.user()?.id ?? null,
     stream: ({ params }) => (params ? this.api.favorites() : of(undefined)),
@@ -157,4 +168,8 @@ export class BranchPage {
       this.error.set(problemMessage(e));
     }
   }
+}
+
+function isAndroid(): boolean {
+  return typeof navigator !== 'undefined' && /android/i.test(navigator.userAgent);
 }

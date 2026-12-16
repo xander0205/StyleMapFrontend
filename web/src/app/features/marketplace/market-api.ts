@@ -2,7 +2,9 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import {
+  AppLinks,
   BranchCard,
+  BranchLink,
   BranchDetail,
   Favorites,
   Page,
@@ -46,6 +48,15 @@ export class MarketApi {
 
   branch(id: string): Observable<BranchDetail> {
     return this.http.get<BranchDetail>(`/api/v1/public/branches/${enc(id)}`);
+  }
+
+  /** Enlace corto de los QR: /s/<slug> a la sede. */
+  branchLink(slug: string): Observable<BranchLink> {
+    return this.http.get<BranchLink>(`/api/v1/public/branch-links/${enc(slug)}`);
+  }
+
+  appLinks(): Observable<AppLinks> {
+    return this.http.get<AppLinks>('/api/v1/public/app-links');
   }
 
   branchReviews(id: string, page = 0): Observable<Page<Review>> {

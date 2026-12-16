@@ -31,6 +31,12 @@ export class BusinessApi {
     return this.http.get<BranchView[]>(`/api/v1/businesses/${enc(businessId)}/branches`);
   }
 
+  /** Cambia el enlace corto de la sede (/s/<slug>). Usa la version para no pisar cambios de otra persona. */
+  updateBranchSlug(branch: BranchView, slug: string): Observable<BranchView> {
+    return this.http.patch<BranchView>(`/api/v1/branches/${enc(branch.id)}`, { slug },
+      { headers: { 'If-Match': `"${branch.version}"` } });
+  }
+
   /** Logo del negocio (multipart). La imagen ya viene reducida desde el navegador. */
   setLogo(businessId: string, image: Blob): Observable<BusinessView> {
     const form = new FormData();
