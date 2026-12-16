@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { App } from './app';
 import { routes } from './app.routes';
 
@@ -18,5 +18,22 @@ describe('App', () => {
     // Sin sesión el menú solo ofrece Explorar; las demás áreas dependen del rol.
     expect(el.querySelectorAll('nav a').length).toBe(1);
     expect(el.querySelector('.account')?.textContent).toContain('Ingresar');
+  });
+
+  it('el punto del pie de página se pone verde si la API responde y rojo si falla', async () => {
+    const fixture = TestBed.createComponent(App);
+    const router = TestBed.inject(Router);
+    const http = TestBed.inject(HttpTestingController);
+    await router.navigateByUrl('/privacidad');
+    http.match('/api/v1/system/info').forEach((r) => r.flush({ name: 'StyleMap API', version: '1' }));
+    fixture.detectChanges();
+    const dot = () => (fixture.nativeElement as HTMLElement).querySelector('[data-testid=api-status]')!;
+    expect(dot().classList).toContain('up');
+    expect(dot().getAttribute('aria-label')).toBe('Sistema en línea');
+
+    await router.navigateByUrl('/terminos');
+    http.match('/api/v1/system/info').forEach((r) => r.flush(null, { status: 503, statusText: 'Service Unavailable' }));
+    fixture.detectChanges();
+    expect(dot().classList).toContain('down');
   });
 });

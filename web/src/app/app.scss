@@ -26,11 +26,24 @@ nav a.active { background: var(--sm-ink); color: #fff; }
 .account button { background: var(--sm-paper); color: var(--sm-ink); border: 1px solid var(--sm-line); padding: .45rem 1rem; font-weight: 600; box-shadow: none; }
 .account button:hover:not(:disabled) { background: var(--sm-surface-soft); }
 main { flex: 1; padding: 2.25rem 2rem 3rem; max-width: 76rem; width: 100%; margin: 0 auto; box-sizing: border-box; }
-footer { padding: 1.25rem 2rem; font-size: .85rem; color: var(--sm-muted); max-width: 76rem; width: 100%; margin: 0 auto; box-sizing: border-box; }
+/* Pie de página: banda azul noche a todo el ancho, columnas de enlaces y el punto de estado del sistema. */
+.site-footer { background: var(--sm-ink); color: #c6d3db; padding: 3rem 2rem 1.5rem; font-size: .95rem; margin-top: 2rem; }
+.site-footer .cols { max-width: 76rem; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.75rem; }
+.site-footer .cols > div { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; }
+.site-footer p { margin: 0 0 .6rem; }
+.site-footer a { color: #c6d3db; text-decoration: none; padding: .25rem 0; }
+.site-footer a:hover { color: #fff; text-decoration: underline; }
+.site-footer .f-brand { color: #fff; font-weight: 800; font-size: 1.3rem; letter-spacing: -.03em; }
+.site-footer .f-title { color: #fff; font-weight: 700; }
+.site-footer a.f-cta { color: #9fd3cf; font-weight: 700; }
+.site-footer .f-bottom { max-width: 76rem; margin: 2rem auto 0; padding-top: 1.1rem; border-top: 1px solid #2a3c47; font-size: .82rem; color: #8b99a2; display: flex; align-items: center; gap: .6rem; }
+.status-dot { width: .5rem; height: .5rem; border-radius: 50%; background: #8b99a2; display: inline-block; }
+.status-dot.up { background: #3fb871; }
+.status-dot.down { background: #e5533f; }
 @media (max-width: 640px) {
   .topbar { border-radius: 1.5rem; padding: .6rem .8rem; }
   .name { display: none; }
   main { padding: 1.5rem 1rem 2.5rem; }
 }
 main.bare { padding: 0; max-width: none; }
-footer a { color: inherit; }
+

@@ -52,6 +52,8 @@ export function AccountScreen() {
         {!business && <PlansCard professional={!!u.professional} />}
         {u.professional && <P muted>Tu área de trabajo está en la pestaña «Profesional». También puedes reservar como cliente.</P>}
         {business && <P muted>Las cuentas de negocio administran su negocio y no reservan citas ni toman turnos. La administración completa está en la web.</P>}
+        <Option icon="?" title="Ayuda y preguntas frecuentes" text="Resuelve tus dudas o escríbenos por WhatsApp." testID="help"
+          onPress={() => router.push('/ayuda')} />
         <P muted>Tu sesión queda guardada de forma segura en este teléfono hasta que la cierres.</P>
         <Button label="Cerrar sesión" kind="secondary" onPress={() => void session.logout()} />
         <P muted>Tus datos: <Text style={s.link} onPress={() => openWeb('/privacidad')}>Política de tratamiento de datos</Text> · <Text style={s.link} onPress={() => openWeb('/terminos')}>Términos y condiciones</Text></P>
@@ -103,6 +105,9 @@ export function AccountScreen() {
       <Pressable onPress={() => setMode(register ? 'login' : 'register')} accessibilityRole="button" style={{ alignSelf: 'center', padding: 8 }}>
         <Text style={s.switch}>{register ? '¿Ya tienes una cuenta? ' : '¿Aún no tienes una cuenta? '}
           <Text style={s.link}>{register ? 'Inicia sesión' : 'Regístrate gratis'}</Text></Text>
+      </Pressable>
+      <Pressable onPress={() => router.push('/ayuda')} accessibilityRole="link" style={{ alignSelf: 'center', padding: 8 }}>
+        <Text style={s.switch}>¿Tienes dudas? <Text style={s.link}>Ayuda y preguntas frecuentes</Text></Text>
       </Pressable>
     </Screen>
   );

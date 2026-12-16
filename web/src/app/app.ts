@@ -1,6 +1,7 @@
-import { Component, computed, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { filter, map } from 'rxjs';
+import { Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { catchError, filter, map, of } from 'rxjs';
+import { SystemApi } from './core/api/system-api';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Session } from './core/auth/session';
 import { menuFor } from './core/auth/menu';
@@ -34,7 +35,38 @@ import { NotificationBell } from './features/notifications/notification-bell';
     }
     <main id="contenido" [class.bare]="bare()"><router-outlet /></main>
     @if (!bare()) {
-      <footer>StyleMap · <a routerLink="/privacidad">Tratamiento de datos</a> · <a routerLink="/terminos">Términos y condiciones</a></footer>
+      <footer class="site-footer">
+        <div class="cols">
+          <div>
+            <p class="f-brand">StyleMap</p>
+            <p>Reservas y fila virtual para belleza en Colombia.</p>
+            <a routerLink="/" fragment="ayuda" class="f-cta">Hablar con un asesor</a>
+          </div>
+          <div>
+            <p class="f-title">Producto</p>
+            <a routerLink="/explorar">Explorar</a>
+            <a routerLink="/" fragment="planes">Planes</a>
+            <a routerLink="/" fragment="ayuda">Preguntas frecuentes</a>
+          </div>
+          <div>
+            <p class="f-title">Para ti</p>
+            <a routerLink="/empezar">Registrar mi negocio</a>
+            <a routerLink="/empezar">Crear perfil profesional</a>
+            <a routerLink="/cliente">Mis turnos</a>
+          </div>
+          <div>
+            <p class="f-title">Legal</p>
+            <a routerLink="/privacidad">Tratamiento de datos</a>
+            <a routerLink="/terminos">Términos y condiciones</a>
+          </div>
+        </div>
+        <p class="f-bottom">
+          © {{ year }} StyleMap
+          <!-- Punto discreto de estado del sistema (para el equipo): verde si la API responde, rojo si falla. -->
+          <span class="status-dot" [class.up]="apiUp() === true" [class.down]="apiUp() === false"
+            role="img" [attr.aria-label]="apiLabel()" [attr.title]="apiLabel()" data-testid="api-status"></span>
+        </p>
+      </footer>
     }
   `,
   styleUrl: './app.scss',
@@ -50,6 +82,21 @@ export class App {
     ),
     { initialValue: false },
   );
+
+  protected readonly year = new Date().getFullYear();
+  private readonly systemApi = inject(SystemApi);
+  /** null = consultando; se vuelve a consultar en cada cambio de página (sin temporizadores). */
+  protected readonly apiUp = signal<boolean | null>(null);
+  protected readonly apiLabel = computed(() =>
+    this.apiUp() === null ? 'Consultando el estado del sistema' : this.apiUp() ? 'Sistema en línea' : 'El sistema no responde');
+
+  constructor() {
+    this.router.events.pipe(filter((e) => e instanceof NavigationEnd), takeUntilDestroyed()).subscribe(() => this.checkApi());
+  }
+
+  private checkApi(): void {
+    this.systemApi.info().pipe(map(() => true), catchError(() => of(false))).subscribe((up) => this.apiUp.set(up));
+  }
 
   async logout(): Promise<void> {
     await this.session.logout();

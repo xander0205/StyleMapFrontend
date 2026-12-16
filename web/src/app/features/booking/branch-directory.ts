@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { catchError, firstValueFrom, of } from 'rxjs';
 import { MarketApi } from '../marketplace/market-api';
@@ -209,6 +209,15 @@ export class BranchDirectory {
   protected draftCity = '';
   protected draftCityPick: City | null = null;
   protected readonly cityId = signal<string | null>(null);
+
+  constructor() {
+    // El buscador de la página principal llega con ?q=: se busca de una vez.
+    const q = (inject(ActivatedRoute).snapshot.queryParamMap.get('q') ?? '').trim().slice(0, 100);
+    if (q) {
+      this.draftQ = q;
+      this.q.set(q);
+    }
+  }
 
   protected readonly branches = rxResource({
     params: () => ({ q: this.q(), city: this.city(), cityId: this.cityId(), sort: this.sort(), radius: this.radius(),
