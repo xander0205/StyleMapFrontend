@@ -4,6 +4,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, 
 
 import { fonts, palette, radius, shadow } from './theme';
 import { Logo } from './logo';
+import { PilotBanner } from './legal';
 
 /** Alias usados por las pantallas; los valores vienen del tema "Bruma azul" (src/theme.ts). */
 export const colors = {
@@ -29,6 +30,7 @@ export function Screen({ title, children, onBack, brand }: { title: string; chil
         )}
         {title ? <Text style={s.title} accessibilityRole="header">{title}</Text> : null}
       </View>
+      <PilotBanner />
       {children}
     </ScrollView>
   );

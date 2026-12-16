@@ -10,7 +10,7 @@ interface SessionValue {
   restoring: boolean;
   login(email: string, password: string): Promise<void>;
   /** acceptPrivacyPolicy: autorización de tratamiento de datos (Ley 1581 de 2012), obligatoria para registrarse. */
-  register(fullName: string, email: string, password: string, acceptPrivacyPolicy: boolean): Promise<void>;
+  register(fullName: string, email: string, password: string, acceptPrivacyPolicy: boolean, acceptPilotTerms?: boolean): Promise<void>;
   logout(): Promise<void>;
   reload(): Promise<void>;
 }
@@ -55,8 +55,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   );
 
   const register = useCallback(
-    async (fullName: string, email: string, password: string, acceptPrivacyPolicy: boolean) => {
-      await post('/auth/register', { email: email.trim(), password, fullName: fullName.trim(), acceptPrivacyPolicy });
+    async (fullName: string, email: string, password: string, acceptPrivacyPolicy: boolean, acceptPilotTerms = false) => {
+      await post('/auth/register', { email: email.trim(), password, fullName: fullName.trim(), acceptPrivacyPolicy, acceptPilotTerms });
       await login(email, password);
     },
     [login],

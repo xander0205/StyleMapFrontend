@@ -1,10 +1,11 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Session } from '../../core/auth/session';
 import { problemMessage } from '../../core/api/api.models';
 import { returnUrl } from '../../core/auth/return-url';
 import { AuthLayout } from '../../shared/auth-layout';
+import { Legal, longDate, PilotInfo } from '../../core/legal/legal';
 
 @Component({
   selector: 'app-register',
@@ -37,6 +38,13 @@ import { AuthLayout } from '../../shared/auth-layout';
               <a routerLink="/privacidad" target="_blank">Política de tratamiento de datos</a> y acepto los
               <a routerLink="/terminos" target="_blank">Términos y condiciones</a>.</span>
           </label>
+          @if (pilot()) {
+            <label class="consent">
+              <input type="checkbox" formControlName="acceptPilotTerms" data-testid="pilot-consent" />
+              <span>Entiendo que StyleMap está en <strong>prueba piloto</strong> gratuita hasta el {{ endDate() }}, que puede tener
+                fallas o cambios, y acepto los <a routerLink="/prueba-piloto" target="_blank">Términos de la prueba piloto</a>.</span>
+            </label>
+          }
           @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
           <button type="submit" class="main" [disabled]="busy() || form.invalid">{{ busy() ? 'Creando…' : 'Crear cuenta' }}</button>
         </form>
@@ -61,15 +69,31 @@ export class Register {
     password: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(128)]],
     // Habeas Data (Ley 1581 de 2012): autorización expresa; la casilla NO viene marcada.
     acceptPrivacyPolicy: [false, Validators.requiredTrue],
+    // Prueba piloto: aceptación aparte y obligatoria mientras el piloto esté activo (la casilla NO viene marcada).
+    acceptPilotTerms: [false],
   });
+
+  /** Prueba piloto vigente (null si no hay piloto o aún no se consulta). */
+  protected readonly pilot = signal<PilotInfo | null>(null);
+  protected readonly endDate = computed(() => longDate(this.pilot()?.endDate));
+
+  constructor() {
+    inject(Legal).info().then((i) => {
+      if (!i.pilot?.enabled) return;
+      this.pilot.set(i.pilot);
+      const c = this.form.controls.acceptPilotTerms;
+      c.setValidators(Validators.requiredTrue);
+      c.updateValueAndValidity();
+    }).catch(() => undefined);
+  }
 
   async submit(): Promise<void> {
     if (this.form.invalid) return;
     this.busy.set(true);
     this.error.set(null);
     try {
-      const { email, password, fullName, acceptPrivacyPolicy } = this.form.getRawValue();
-      const res = (await this.session.register(email, password, fullName, acceptPrivacyPolicy)) as { message?: string };
+      const { email, password, fullName, acceptPrivacyPolicy, acceptPilotTerms } = this.form.getRawValue();
+      const res = (await this.session.register(email, password, fullName, acceptPrivacyPolicy, acceptPilotTerms)) as { message?: string };
       // Se ingresa de una vez y se vuelve a lo que la persona estaba haciendo (reservar, tomar turno…).
       // Si el correo ya existía con otra clave, el ingreso falla y solo se muestra el mensaje genérico.
       try {

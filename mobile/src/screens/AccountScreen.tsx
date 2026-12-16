@@ -8,7 +8,7 @@ import { useAction, useLoad } from '../hooks';
 import { isBusinessAccount, money, Plan } from '../api/types';
 import { Button, Card, ErrorText, Field, H2, Loading, P, Screen, Strong } from '../ui';
 import { fonts, palette, radius } from '../theme';
-import { openWeb, PrivacyConsent } from '../legal';
+import { openWeb, PilotConsent, PrivacyConsent, useLegalInfo } from '../legal';
 import { BranchLinksCard } from '../shareQr';
 import { BranchesAdminCard } from '../branchAdmin';
 
@@ -28,6 +28,9 @@ export function AccountScreen() {
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
   const [consent, setConsent] = useState(false);
+  const [pilotConsent, setPilotConsent] = useState(false);
+  const legal = useLegalInfo();
+  const pilot = legal?.pilot?.enabled ? legal.pilot : null;
   const { busy, error, run } = useAction();
 
   if (session.restoring) {
@@ -57,19 +60,21 @@ export function AccountScreen() {
         {business && <P muted>Las cuentas de negocio administran su negocio y no reservan citas ni toman turnos. La administración completa está en la web.</P>}
         <Option icon="?" title="Ayuda y preguntas frecuentes" text="Resuelve tus dudas o escríbenos por WhatsApp." testID="help"
           onPress={() => router.push('/ayuda')} />
+        <Option icon="!" title="Reportar una falla o sugerencia" text="Cuéntanos qué falló o qué te gustaría; verás cuando lo corrijamos." testID="feedback"
+          onPress={() => router.push('/comentarios')} />
         <P muted>Tu sesión queda guardada de forma segura en este teléfono hasta que la cierres.</P>
         <Button label="Cerrar sesión" kind="secondary" onPress={() => void session.logout()} />
-        <P muted>Tus datos: <Text style={s.link} onPress={() => openWeb('/privacidad')}>Política de tratamiento de datos</Text> · <Text style={s.link} onPress={() => openWeb('/terminos')}>Términos y condiciones</Text></P>
+        <P muted>Tus datos: <Text style={s.link} onPress={() => openWeb('/privacidad')}>Política de tratamiento de datos</Text> · <Text style={s.link} onPress={() => openWeb('/terminos')}>Términos y condiciones</Text> · <Text style={s.link} onPress={() => openWeb('/prueba-piloto')}>Términos de la prueba piloto</Text></P>
       </Screen>
     );
   }
 
   const register = mode === 'register';
-  const valid = email.includes('@') && password.length >= (register ? 10 : 1) && (!register || (name.trim().length > 1 && consent));
+  const valid = email.includes('@') && password.length >= (register ? 10 : 1) && (!register || (name.trim().length > 1 && consent && (!pilot || pilotConsent)));
   const submit = () =>
     run(async () => {
       if (register) {
-        await session.register(name, email, password, consent);
+        await session.register(name, email, password, consent, !!pilot && pilotConsent);
         router.push('/empezar');
       } else {
         await session.login(email, password);
@@ -103,6 +108,7 @@ export function AccountScreen() {
         </View>
       </View>
       {register && <PrivacyConsent checked={consent} onChange={setConsent} />}
+      {register && pilot && <PilotConsent checked={pilotConsent} onChange={setPilotConsent} endDate={pilot.endDate} />}
       <ErrorText text={error} />
       <Button label={busy ? (register ? 'Creando…' : 'Ingresando…') : register ? 'Crear cuenta' : 'Ingresar'} disabled={busy || !valid} onPress={() => void submit()} />
       <Pressable onPress={() => setMode(register ? 'login' : 'register')} accessibilityRole="button" style={{ alignSelf: 'center', padding: 8 }}>

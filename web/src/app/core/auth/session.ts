@@ -33,8 +33,8 @@ export class Session {
     await this.loadMe();
   }
 
-  register(email: string, password: string, fullName: string, acceptPrivacyPolicy = false): Promise<unknown> {
-    return firstValueFrom(this.http.post('/api/v1/auth/register', { email, password, fullName, acceptPrivacyPolicy }));
+  register(email: string, password: string, fullName: string, acceptPrivacyPolicy = false, acceptPilotTerms = false): Promise<unknown> {
+    return firstValueFrom(this.http.post('/api/v1/auth/register', { email, password, fullName, acceptPrivacyPolicy, acceptPilotTerms }));
   }
 
   /** Un solo refresh en vuelo aunque varias peticiones reciban 401 a la vez (la rotación es de un solo uso). */

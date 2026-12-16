@@ -10,6 +10,7 @@ import { Figtree_600SemiBold_Italic } from '@expo-google-fonts/figtree/600SemiBo
 import { Figtree_700Bold } from '@expo-google-fonts/figtree/700Bold';
 import { Figtree_800ExtraBold } from '@expo-google-fonts/figtree/800ExtraBold';
 import { SessionProvider } from '../src/session';
+import { LegalGate } from '../src/legalGate';
 import { palette } from '../src/theme';
 import { inAppLink } from '../src/nav';
 import { onNotificationTap } from '../src/push';
@@ -26,6 +27,7 @@ export default function RootLayout() {
     <SessionProvider>
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: palette.sky } }} />
       <StatusBar style="dark" />
+      <LegalGate />
     </SessionProvider>
   );
 }

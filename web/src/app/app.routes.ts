@@ -104,6 +104,18 @@ export const routes: Routes = [
     title: 'Tratamiento de datos personales · StyleMap',
   },
   {
+    path: 'prueba-piloto',
+    loadComponent: () => import('./features/legal/legal-page').then((m) => m.LegalPage),
+    data: { doc: 'piloto' },
+    title: 'Términos de la prueba piloto · StyleMap',
+  },
+  {
+    // Comentarios y reportes de fallas (piloto). Sin sesión muestra los canales de ayuda y el enlace para ingresar.
+    path: 'comentarios',
+    loadComponent: () => import('./features/feedback/feedback-page').then((m) => m.FeedbackPage),
+    title: 'Reportar una falla o sugerencia · StyleMap',
+  },
+  {
     path: 'terminos',
     loadComponent: () => import('./features/legal/legal-page').then((m) => m.LegalPage),
     data: { doc: 'terminos' },

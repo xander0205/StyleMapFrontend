@@ -47,3 +47,13 @@ main { flex: 1; padding: 2.25rem 2rem 3rem; max-width: 76rem; width: 100%; margi
 }
 main.bare { padding: 0; max-width: none; }
 
+/* Prueba piloto: franja visible arriba y aviso para aceptar términos pendientes. */
+.pilot-bar { margin: 0; padding: .45rem 1rem; text-align: center; font-size: .88rem; background: var(--sm-gold-soft); color: #5a3f00; }
+.pilot-bar a { color: #5a3f00; font-weight: 700; }
+.legal-backdrop { position: fixed; inset: 0; background: rgb(16 32 42 / .55); display: grid; place-items: center; z-index: 50; padding: 1rem; }
+.legal-dialog { background: var(--sm-paper); color: var(--sm-ink); border-radius: 1rem; padding: 1.4rem 1.5rem; max-width: 34rem; width: 100%;
+  box-shadow: 0 20px 50px -20px rgb(0 0 0 / .5); display: grid; gap: .7rem; }
+.legal-dialog h2 { margin: 0; }
+.legal-dialog .consent { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; }
+.legal-dialog .consent input { margin-top: .25rem; }
+.legal-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
